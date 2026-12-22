@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://viktoriiacar.rentals/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://viktoriiacar.rentals/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://viktoriiacar.rentals/ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://viktoriiacar.rentals/ua"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://viktoriiacar.rentals/pl"/>
+  </url>
+  <url>
+    <loc>https://viktoriiacar.rentals/ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://viktoriiacar.rentals/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://viktoriiacar.rentals/ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://viktoriiacar.rentals/ua"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://viktoriiacar.rentals/pl"/>
+  </url>
+  <url>
+    <loc>https://viktoriiacar.rentals/ua</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://viktoriiacar.rentals/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://viktoriiacar.rentals/ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://viktoriiacar.rentals/ua"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://viktoriiacar.rentals/pl"/>
+  </url>
+  <url>
+    <loc>https://viktoriiacar.rentals/pl</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://viktoriiacar.rentals/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://viktoriiacar.rentals/ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://viktoriiacar.rentals/ua"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://viktoriiacar.rentals/pl"/>
+  </url>
+</urlset>
