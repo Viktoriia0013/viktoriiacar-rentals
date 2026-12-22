@@ -13,17 +13,6 @@ function render() {
   const t = copy[lang];
   document.title = t.seoTitle;
   document.documentElement.lang = lang === "ua" ? "uk" : lang;
-  app.innerHTML = `
-  <header><div class="wrap row">
-    <a class="brand" href="#top"><img src="cars/logo.jpg" alt="Viktoriia Rentals"/><span><b>Viktoriia</b><br><small>RENTALS</small></span></a>
-    <nav class="sections">
-      <a href="#fleet">${t.nav.fleet}</a><a href="#how">${t.nav.how}</a><a href="#offer">${t.nav.offer}</a><a href="#faq">${t.nav.faq}</a><a href="#contact">${t.nav.contact}</a>
-    </nav>
-    <div class="langs">
-      ${
-        ["en", "ru", "ua", "pl"].map((id) => `<button data-lang="${id}" class="${id === lang ? "on" : ""}">${id.toUpperCase()}</button>`).join("")
-      }
-    </div>
-  </div></header>`;
+  app.innerHTML = `<header><div class="wrap row"><a class="brand" href="#top"><img src="cars/logo.jpg" alt="Viktoriia Rentals"/><span><b>Viktoriia</b><br><small>RENTALS</small></span></a></div></header>`;
 }
 render();
