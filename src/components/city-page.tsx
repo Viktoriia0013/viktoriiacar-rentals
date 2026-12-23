@@ -5,6 +5,7 @@ import { cityCopy, cityLangs, cityPaths, homePaths } from "@/lib/torrevieja";
 import { airportCopy, airportPaths } from "@/lib/airport";
 import { orihuelaCopy, orihuelaPaths } from "@/lib/orihuela";
 import { guardamarCopy, guardamarPaths } from "@/lib/guardamar";
+import { lamataCopy, lamataPaths } from "@/lib/lamata";
 
 const WA_LINK = "https://wa.me/34603984653";
 const PHONE = "+34 603 984 653";
@@ -89,6 +90,7 @@ export function CityPage({ lang }: { lang: Lang }) {
             <a href={airportPaths[lang]} className="text-sm font-medium text-sea">{airportCopy[lang].h1}</a>
             <a href={orihuelaPaths[lang]} className="text-sm font-medium text-sea">{orihuelaCopy[lang].h1}</a>
             <a href={guardamarPaths[lang]} className="text-sm font-medium text-sea">{guardamarCopy[lang].h1}</a>
+            <a href={lamataPaths[lang]} className="text-sm font-medium text-sea">{lamataCopy[lang].h1}</a>
           </p>
         </section>
 
@@ -159,6 +161,8 @@ export function CityPage({ lang }: { lang: Lang }) {
           <a href={orihuelaPaths[lang]}>{orihuelaCopy[lang].h1}</a>
           {" · "}
           <a href={guardamarPaths[lang]}>{guardamarCopy[lang].h1}</a>
+          {" · "}
+          <a href={lamataPaths[lang]}>{lamataCopy[lang].h1}</a>
         </p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <a href="https://www.instagram.com/viktoriiarental" rel="noopener noreferrer">Instagram</a>

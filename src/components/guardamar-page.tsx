@@ -4,6 +4,7 @@ import { guardamarStructuredData } from "@/lib/seo";
 import { guardamarCopy, guardamarLangs, guardamarPaths } from "@/lib/guardamar";
 import { airportPaths } from "@/lib/airport";
 import { orihuelaPaths } from "@/lib/orihuela";
+import { lamataCopy, lamataPaths } from "@/lib/lamata";
 import { cityPaths, homePaths } from "@/lib/torrevieja";
 
 const WA_LINK = "https://wa.me/34603984653";
@@ -84,6 +85,9 @@ export function GuardamarPage({ lang }: { lang: Lang }) {
             <a href="tel:+34603984653" className="inline-flex min-h-12 items-center rounded-full border border-navy px-5 text-navy">{PHONE}</a>
             <p className="text-sm text-muted">{t.availability}</p>
           </div>
+          <p className="mt-4">
+            <a href={lamataPaths[lang]} className="text-sm font-medium text-sea">{lamataCopy[lang].h1}</a>
+          </p>
         </section>
 
         <section className="mx-auto max-w-6xl px-4 pb-14">
@@ -153,6 +157,8 @@ export function GuardamarPage({ lang }: { lang: Lang }) {
           <a href={airportPaths[lang]}>Alicante Airport</a>
           {" · "}
           <a href={orihuelaPaths[lang]}>Orihuela Costa</a>
+          {" · "}
+          <a href={lamataPaths[lang]}>{lamataCopy[lang].h1}</a>
         </p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <a href="https://www.instagram.com/viktoriiarental" rel="noopener noreferrer">Instagram</a>
