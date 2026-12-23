@@ -1,4 +1,5 @@
 import { copy, EMAIL, fleet, langs, MAPS, WA, type Lang } from "@/lib/copy";
+import { cityCopy, cityLangs, cityPaths } from "@/lib/torrevieja";
 
 export const SITE = "https://viktoriiacar.rentals";
 
@@ -86,6 +87,63 @@ export function structuredData(lang: Lang) {
             },
           };
         }),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: t.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+}
+
+export function cityHead(lang: Lang) {
+  const t = cityCopy[lang];
+  const url = `${SITE}${cityPaths[lang]}`;
+  return {
+    meta: [
+      { title: t.title },
+      { name: "description", content: t.description },
+      { name: "robots", content: "index,follow" },
+    ],
+    links: [
+      { rel: "canonical", href: url },
+      ...cityLangs.map((item) => ({
+        rel: "alternate",
+        hrefLang: item.hreflang,
+        href: `${SITE}${cityPaths[item.id]}`,
+      })),
+      { rel: "alternate", hrefLang: "x-default", href: `${SITE}${cityPaths.en}` },
+    ],
+  };
+}
+
+export function cityStructuredData(lang: Lang) {
+  const t = cityCopy[lang];
+  const url = `${SITE}${cityPaths[lang]}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AutoRental",
+        name: "Viktoriia Rental Car Spain",
+        url,
+        image: `${SITE}/cars/yaris-cross.png`,
+        telephone: "+34603984653",
+        email: EMAIL,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Calle de Pedro Lorca 114",
+          addressLocality: "Torrevieja",
+          postalCode: "03182",
+          addressRegion: "Alicante",
+          addressCountry: "ES",
+        },
+        areaServed: ["Torrevieja", "Orihuela Costa", "Guardamar", "La Mata", "Elche", "Alicante"],
+        inLanguage: cityLangs.find((item) => item.id === lang)!.hreflang,
       },
       {
         "@type": "FAQPage",

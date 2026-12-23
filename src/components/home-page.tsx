@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { copy, EMAIL, fleet, langs, MAPS, type Lang } from "@/lib/copy";
 import { structuredData } from "@/lib/seo";
+import { cityCopy, cityPaths } from "@/lib/torrevieja";
 
 export function HomePage({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<number | null>(0);
@@ -113,6 +114,9 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="max-w-xl">
             <h2 className="font-display text-4xl text-navy">{t.fleetTitle}</h2>
             <p className="mt-3 text-muted">{t.fleetLead}</p>
+            <p className="mt-3">
+              <a href={cityPaths[lang]} className="text-sm font-medium text-sea">{cityCopy[lang].h1}</a>
+            </p>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {fleet.map((carItem) => (
@@ -248,6 +252,9 @@ export function HomePage({ lang }: { lang: Lang }) {
       <footer className="px-4 py-6 text-center text-sm text-muted">
         <p>{t.footer}</p>
         <p className="mt-1">Calle de Pedro Lorca 114, Torrevieja · +34 603 98 46 53</p>
+        <p className="mt-2">
+          <a href={cityPaths[lang]}>{cityCopy[lang].h1}</a>
+        </p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <a href="https://www.instagram.com/viktoriiarental" rel="noopener noreferrer">Instagram</a>
           <a href="https://www.facebook.com/share/1AB1PbK7kR/" rel="noopener noreferrer">Facebook</a>

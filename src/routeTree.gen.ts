@@ -13,6 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PlRouteImport } from './routes/pl'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as UaRouteImport } from './routes/ua'
+import { Route as EnCarRentalTorreviejaRouteImport } from './routes/en_.car-rental-torrevieja'
+import { Route as PlWynajemSamochodowTorreviejaRouteImport } from './routes/pl_.wynajem-samochodow-torrevieja'
+import { Route as RuArendaAvtoTorreviehaRouteImport } from './routes/ru_.arenda-avto-torrevieha'
+import { Route as UaOrendaAvtoTorreviehaRouteImport } from './routes/ua_.orenda-avto-torrevieha'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +38,47 @@ const UaRoute = UaRouteImport.update({
   path: '/ua',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnCarRentalTorreviejaRoute = EnCarRentalTorreviejaRouteImport.update({
+  id: '/en_/car-rental-torrevieja',
+  path: '/en/car-rental-torrevieja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlWynajemSamochodowTorreviejaRoute =
+  PlWynajemSamochodowTorreviejaRouteImport.update({
+    id: '/pl_/wynajem-samochodow-torrevieja',
+    path: '/pl/wynajem-samochodow-torrevieja',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RuArendaAvtoTorreviehaRoute = RuArendaAvtoTorreviehaRouteImport.update({
+  id: '/ru_/arenda-avto-torrevieha',
+  path: '/ru/arenda-avto-torrevieha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UaOrendaAvtoTorreviehaRoute = UaOrendaAvtoTorreviehaRouteImport.update({
+  id: '/ua_/orenda-avto-torrevieha',
+  path: '/ua/orenda-avto-torrevieha',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pl': typeof PlRoute
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
+  '/en/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
+  '/pl/wynajem-samochodow-torrevieja': typeof PlWynajemSamochodowTorreviejaRoute
+  '/ru/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
+  '/ua/orenda-avto-torrevieha': typeof UaOrendaAvtoTorreviehaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pl': typeof PlRoute
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
+  '/en/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
+  '/pl/wynajem-samochodow-torrevieja': typeof PlWynajemSamochodowTorreviejaRoute
+  '/ru/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
+  '/ua/orenda-avto-torrevieha': typeof UaOrendaAvtoTorreviehaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +86,42 @@ export interface FileRoutesById {
   '/pl': typeof PlRoute
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
+  '/en_/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
+  '/pl_/wynajem-samochodow-torrevieja': typeof PlWynajemSamochodowTorreviejaRoute
+  '/ru_/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
+  '/ua_/orenda-avto-torrevieha': typeof UaOrendaAvtoTorreviehaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pl' | '/ru' | '/ua'
+  fullPaths:
+    | '/'
+    | '/pl'
+    | '/ru'
+    | '/ua'
+    | '/en/car-rental-torrevieja'
+    | '/pl/wynajem-samochodow-torrevieja'
+    | '/ru/arenda-avto-torrevieha'
+    | '/ua/orenda-avto-torrevieha'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pl' | '/ru' | '/ua'
-  id: '__root__' | '/' | '/pl' | '/ru' | '/ua'
+  to:
+    | '/'
+    | '/pl'
+    | '/ru'
+    | '/ua'
+    | '/en/car-rental-torrevieja'
+    | '/pl/wynajem-samochodow-torrevieja'
+    | '/ru/arenda-avto-torrevieha'
+    | '/ua/orenda-avto-torrevieha'
+  id:
+    | '__root__'
+    | '/'
+    | '/pl'
+    | '/ru'
+    | '/ua'
+    | '/en_/car-rental-torrevieja'
+    | '/pl_/wynajem-samochodow-torrevieja'
+    | '/ru_/arenda-avto-torrevieha'
+    | '/ua_/orenda-avto-torrevieha'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +129,10 @@ export interface RootRouteChildren {
   PlRoute: typeof PlRoute
   RuRoute: typeof RuRoute
   UaRoute: typeof UaRoute
+  EnCarRentalTorreviejaRoute: typeof EnCarRentalTorreviejaRoute
+  PlWynajemSamochodowTorreviejaRoute: typeof PlWynajemSamochodowTorreviejaRoute
+  RuArendaAvtoTorreviehaRoute: typeof RuArendaAvtoTorreviehaRoute
+  UaOrendaAvtoTorreviehaRoute: typeof UaOrendaAvtoTorreviehaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +165,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en_/car-rental-torrevieja': {
+      id: '/en_/car-rental-torrevieja'
+      path: '/en/car-rental-torrevieja'
+      fullPath: '/en/car-rental-torrevieja'
+      preLoaderRoute: typeof EnCarRentalTorreviejaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl_/wynajem-samochodow-torrevieja': {
+      id: '/pl_/wynajem-samochodow-torrevieja'
+      path: '/pl/wynajem-samochodow-torrevieja'
+      fullPath: '/pl/wynajem-samochodow-torrevieja'
+      preLoaderRoute: typeof PlWynajemSamochodowTorreviejaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ru_/arenda-avto-torrevieha': {
+      id: '/ru_/arenda-avto-torrevieha'
+      path: '/ru/arenda-avto-torrevieha'
+      fullPath: '/ru/arenda-avto-torrevieha'
+      preLoaderRoute: typeof RuArendaAvtoTorreviehaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ua_/orenda-avto-torrevieha': {
+      id: '/ua_/orenda-avto-torrevieha'
+      path: '/ua/orenda-avto-torrevieha'
+      fullPath: '/ua/orenda-avto-torrevieha'
+      preLoaderRoute: typeof UaOrendaAvtoTorreviehaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +201,10 @@ const rootRouteChildren: RootRouteChildren = {
   PlRoute: PlRoute,
   RuRoute: RuRoute,
   UaRoute: UaRoute,
+  EnCarRentalTorreviejaRoute: EnCarRentalTorreviejaRoute,
+  PlWynajemSamochodowTorreviejaRoute: PlWynajemSamochodowTorreviejaRoute,
+  RuArendaAvtoTorreviehaRoute: RuArendaAvtoTorreviehaRoute,
+  UaOrendaAvtoTorreviehaRoute: UaOrendaAvtoTorreviehaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
