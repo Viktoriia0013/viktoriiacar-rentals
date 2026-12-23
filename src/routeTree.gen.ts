@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PlRouteImport } from './routes/pl'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as UaRouteImport } from './routes/ua'
+import { Route as EnBlogRouteImport } from './routes/en_.blog'
 import { Route as EnCarRentalAlicanteRouteImport } from './routes/en_.car-rental-alicante'
 import { Route as EnCarRentalAlicanteAirportRouteImport } from './routes/en_.car-rental-alicante-airport'
 import { Route as EnCarRentalElcheRouteImport } from './routes/en_.car-rental-elche'
@@ -20,6 +21,7 @@ import { Route as EnCarRentalGuardamarRouteImport } from './routes/en_.car-renta
 import { Route as EnCarRentalLaMataRouteImport } from './routes/en_.car-rental-la-mata'
 import { Route as EnCarRentalOrihuelaCostaRouteImport } from './routes/en_.car-rental-orihuela-costa'
 import { Route as EnCarRentalTorreviejaRouteImport } from './routes/en_.car-rental-torrevieja'
+import { Route as PlBlogRouteImport } from './routes/pl_.blog'
 import { Route as PlWynajemSamochodowAlicanteRouteImport } from './routes/pl_.wynajem-samochodow-alicante'
 import { Route as PlWynajemSamochodowElcheRouteImport } from './routes/pl_.wynajem-samochodow-elche'
 import { Route as PlWynajemSamochodowGuardamarRouteImport } from './routes/pl_.wynajem-samochodow-guardamar'
@@ -34,6 +36,8 @@ import { Route as RuArendaAvtoGvardamarRouteImport } from './routes/ru_.arenda-a
 import { Route as RuArendaAvtoLaMataRouteImport } from './routes/ru_.arenda-avto-la-mata'
 import { Route as RuArendaAvtoOrihuelaKostaRouteImport } from './routes/ru_.arenda-avto-orihuela-kosta'
 import { Route as RuArendaAvtoTorreviehaRouteImport } from './routes/ru_.arenda-avto-torrevieha'
+import { Route as RuBlogRouteImport } from './routes/ru_.blog'
+import { Route as UaBlogRouteImport } from './routes/ua_.blog'
 import { Route as UaOrendaAvtoAeroportAlikanteRouteImport } from './routes/ua_.orenda-avto-aeroport-alikante'
 import { Route as UaOrendaAvtoAlikanteRouteImport } from './routes/ua_.orenda-avto-alikante'
 import { Route as UaOrendaAvtoElcheRouteImport } from './routes/ua_.orenda-avto-elche'
@@ -41,6 +45,10 @@ import { Route as UaOrendaAvtoGvardamarRouteImport } from './routes/ua_.orenda-a
 import { Route as UaOrendaAvtoLaMataRouteImport } from './routes/ua_.orenda-avto-la-mata'
 import { Route as UaOrendaAvtoOrihuelaKostaRouteImport } from './routes/ua_.orenda-avto-orihuela-kosta'
 import { Route as UaOrendaAvtoTorreviehaRouteImport } from './routes/ua_.orenda-avto-torrevieha'
+import { Route as EnBlogCarRentalCostaBlancaNoCreditCardRouteImport } from './routes/en_.blog_.car-rental-costa-blanca-no-credit-card'
+import { Route as PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRouteImport } from './routes/pl_.blog_.wynajem-auta-costa-blanca-bez-karty-kredytowej'
+import { Route as RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRouteImport } from './routes/ru_.blog_.arenda-avto-kosta-blanka-bez-blokirovki-karty'
+import { Route as UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRouteImport } from './routes/ua_.blog_.orenda-avto-kosta-blanka-bez-blokuvannya-kartky'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -60,6 +68,11 @@ const RuRoute = RuRouteImport.update({
 const UaRoute = UaRouteImport.update({
   id: '/ua',
   path: '/ua',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnBlogRoute = EnBlogRouteImport.update({
+  id: '/en_/blog',
+  path: '/en/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnCarRentalAlicanteRoute = EnCarRentalAlicanteRouteImport.update({
@@ -97,6 +110,11 @@ const EnCarRentalOrihuelaCostaRoute =
 const EnCarRentalTorreviejaRoute = EnCarRentalTorreviejaRouteImport.update({
   id: '/en_/car-rental-torrevieja',
   path: '/en/car-rental-torrevieja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlBlogRoute = PlBlogRouteImport.update({
+  id: '/pl_/blog',
+  path: '/pl/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlWynajemSamochodowAlicanteRoute =
@@ -178,6 +196,16 @@ const RuArendaAvtoTorreviehaRoute = RuArendaAvtoTorreviehaRouteImport.update({
   path: '/ru/arenda-avto-torrevieha',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RuBlogRoute = RuBlogRouteImport.update({
+  id: '/ru_/blog',
+  path: '/ru/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UaBlogRoute = UaBlogRouteImport.update({
+  id: '/ua_/blog',
+  path: '/ua/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UaOrendaAvtoAeroportAlikanteRoute =
   UaOrendaAvtoAeroportAlikanteRouteImport.update({
     id: '/ua_/orenda-avto-aeroport-alikante',
@@ -215,12 +243,37 @@ const UaOrendaAvtoTorreviehaRoute = UaOrendaAvtoTorreviehaRouteImport.update({
   path: '/ua/orenda-avto-torrevieha',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnBlogCarRentalCostaBlancaNoCreditCardRoute =
+  EnBlogCarRentalCostaBlancaNoCreditCardRouteImport.update({
+    id: '/en_/blog_/car-rental-costa-blanca-no-credit-card',
+    path: '/en/blog/car-rental-costa-blanca-no-credit-card',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute =
+  PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRouteImport.update({
+    id: '/pl_/blog_/wynajem-auta-costa-blanca-bez-karty-kredytowej',
+    path: '/pl/blog/wynajem-auta-costa-blanca-bez-karty-kredytowej',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRoute =
+  RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRouteImport.update({
+    id: '/ru_/blog_/arenda-avto-kosta-blanka-bez-blokirovki-karty',
+    path: '/ru/blog/arenda-avto-kosta-blanka-bez-blokirovki-karty',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute =
+  UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRouteImport.update({
+    id: '/ua_/blog_/orenda-avto-kosta-blanka-bez-blokuvannya-kartky',
+    path: '/ua/blog/orenda-avto-kosta-blanka-bez-blokuvannya-kartky',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pl': typeof PlRoute
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
+  '/en/blog': typeof EnBlogRoute
   '/en/car-rental-alicante': typeof EnCarRentalAlicanteRoute
   '/en/car-rental-alicante-airport': typeof EnCarRentalAlicanteAirportRoute
   '/en/car-rental-elche': typeof EnCarRentalElcheRoute
@@ -228,6 +281,7 @@ export interface FileRoutesByFullPath {
   '/en/car-rental-la-mata': typeof EnCarRentalLaMataRoute
   '/en/car-rental-orihuela-costa': typeof EnCarRentalOrihuelaCostaRoute
   '/en/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
+  '/pl/blog': typeof PlBlogRoute
   '/pl/wynajem-samochodow-alicante': typeof PlWynajemSamochodowAlicanteRoute
   '/pl/wynajem-samochodow-elche': typeof PlWynajemSamochodowElcheRoute
   '/pl/wynajem-samochodow-guardamar': typeof PlWynajemSamochodowGuardamarRoute
@@ -242,6 +296,8 @@ export interface FileRoutesByFullPath {
   '/ru/arenda-avto-la-mata': typeof RuArendaAvtoLaMataRoute
   '/ru/arenda-avto-orihuela-kosta': typeof RuArendaAvtoOrihuelaKostaRoute
   '/ru/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
+  '/ru/blog': typeof RuBlogRoute
+  '/ua/blog': typeof UaBlogRoute
   '/ua/orenda-avto-aeroport-alikante': typeof UaOrendaAvtoAeroportAlikanteRoute
   '/ua/orenda-avto-alikante': typeof UaOrendaAvtoAlikanteRoute
   '/ua/orenda-avto-elche': typeof UaOrendaAvtoElcheRoute
@@ -249,12 +305,17 @@ export interface FileRoutesByFullPath {
   '/ua/orenda-avto-la-mata': typeof UaOrendaAvtoLaMataRoute
   '/ua/orenda-avto-orihuela-kosta': typeof UaOrendaAvtoOrihuelaKostaRoute
   '/ua/orenda-avto-torrevieha': typeof UaOrendaAvtoTorreviehaRoute
+  '/en/blog/car-rental-costa-blanca-no-credit-card': typeof EnBlogCarRentalCostaBlancaNoCreditCardRoute
+  '/pl/blog/wynajem-auta-costa-blanca-bez-karty-kredytowej': typeof PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute
+  '/ru/blog/arenda-avto-kosta-blanka-bez-blokirovki-karty': typeof RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRoute
+  '/ua/blog/orenda-avto-kosta-blanka-bez-blokuvannya-kartky': typeof UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pl': typeof PlRoute
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
+  '/en/blog': typeof EnBlogRoute
   '/en/car-rental-alicante': typeof EnCarRentalAlicanteRoute
   '/en/car-rental-alicante-airport': typeof EnCarRentalAlicanteAirportRoute
   '/en/car-rental-elche': typeof EnCarRentalElcheRoute
@@ -262,6 +323,7 @@ export interface FileRoutesByTo {
   '/en/car-rental-la-mata': typeof EnCarRentalLaMataRoute
   '/en/car-rental-orihuela-costa': typeof EnCarRentalOrihuelaCostaRoute
   '/en/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
+  '/pl/blog': typeof PlBlogRoute
   '/pl/wynajem-samochodow-alicante': typeof PlWynajemSamochodowAlicanteRoute
   '/pl/wynajem-samochodow-elche': typeof PlWynajemSamochodowElcheRoute
   '/pl/wynajem-samochodow-guardamar': typeof PlWynajemSamochodowGuardamarRoute
@@ -276,6 +338,8 @@ export interface FileRoutesByTo {
   '/ru/arenda-avto-la-mata': typeof RuArendaAvtoLaMataRoute
   '/ru/arenda-avto-orihuela-kosta': typeof RuArendaAvtoOrihuelaKostaRoute
   '/ru/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
+  '/ru/blog': typeof RuBlogRoute
+  '/ua/blog': typeof UaBlogRoute
   '/ua/orenda-avto-aeroport-alikante': typeof UaOrendaAvtoAeroportAlikanteRoute
   '/ua/orenda-avto-alikante': typeof UaOrendaAvtoAlikanteRoute
   '/ua/orenda-avto-elche': typeof UaOrendaAvtoElcheRoute
@@ -283,6 +347,10 @@ export interface FileRoutesByTo {
   '/ua/orenda-avto-la-mata': typeof UaOrendaAvtoLaMataRoute
   '/ua/orenda-avto-orihuela-kosta': typeof UaOrendaAvtoOrihuelaKostaRoute
   '/ua/orenda-avto-torrevieha': typeof UaOrendaAvtoTorreviehaRoute
+  '/en/blog/car-rental-costa-blanca-no-credit-card': typeof EnBlogCarRentalCostaBlancaNoCreditCardRoute
+  '/pl/blog/wynajem-auta-costa-blanca-bez-karty-kredytowej': typeof PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute
+  '/ru/blog/arenda-avto-kosta-blanka-bez-blokirovki-karty': typeof RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRoute
+  '/ua/blog/orenda-avto-kosta-blanka-bez-blokuvannya-kartky': typeof UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -290,6 +358,7 @@ export interface FileRoutesById {
   '/pl': typeof PlRoute
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
+  '/en_/blog': typeof EnBlogRoute
   '/en_/car-rental-alicante': typeof EnCarRentalAlicanteRoute
   '/en_/car-rental-alicante-airport': typeof EnCarRentalAlicanteAirportRoute
   '/en_/car-rental-elche': typeof EnCarRentalElcheRoute
@@ -297,6 +366,7 @@ export interface FileRoutesById {
   '/en_/car-rental-la-mata': typeof EnCarRentalLaMataRoute
   '/en_/car-rental-orihuela-costa': typeof EnCarRentalOrihuelaCostaRoute
   '/en_/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
+  '/pl_/blog': typeof PlBlogRoute
   '/pl_/wynajem-samochodow-alicante': typeof PlWynajemSamochodowAlicanteRoute
   '/pl_/wynajem-samochodow-elche': typeof PlWynajemSamochodowElcheRoute
   '/pl_/wynajem-samochodow-guardamar': typeof PlWynajemSamochodowGuardamarRoute
@@ -311,6 +381,8 @@ export interface FileRoutesById {
   '/ru_/arenda-avto-la-mata': typeof RuArendaAvtoLaMataRoute
   '/ru_/arenda-avto-orihuela-kosta': typeof RuArendaAvtoOrihuelaKostaRoute
   '/ru_/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
+  '/ru_/blog': typeof RuBlogRoute
+  '/ua_/blog': typeof UaBlogRoute
   '/ua_/orenda-avto-aeroport-alikante': typeof UaOrendaAvtoAeroportAlikanteRoute
   '/ua_/orenda-avto-alikante': typeof UaOrendaAvtoAlikanteRoute
   '/ua_/orenda-avto-elche': typeof UaOrendaAvtoElcheRoute
@@ -318,6 +390,10 @@ export interface FileRoutesById {
   '/ua_/orenda-avto-la-mata': typeof UaOrendaAvtoLaMataRoute
   '/ua_/orenda-avto-orihuela-kosta': typeof UaOrendaAvtoOrihuelaKostaRoute
   '/ua_/orenda-avto-torrevieha': typeof UaOrendaAvtoTorreviehaRoute
+  '/en_/blog_/car-rental-costa-blanca-no-credit-card': typeof EnBlogCarRentalCostaBlancaNoCreditCardRoute
+  '/pl_/blog_/wynajem-auta-costa-blanca-bez-karty-kredytowej': typeof PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute
+  '/ru_/blog_/arenda-avto-kosta-blanka-bez-blokirovki-karty': typeof RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRoute
+  '/ua_/blog_/orenda-avto-kosta-blanka-bez-blokuvannya-kartky': typeof UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -326,6 +402,7 @@ export interface FileRouteTypes {
     | '/pl'
     | '/ru'
     | '/ua'
+    | '/en/blog'
     | '/en/car-rental-alicante'
     | '/en/car-rental-alicante-airport'
     | '/en/car-rental-elche'
@@ -333,6 +410,7 @@ export interface FileRouteTypes {
     | '/en/car-rental-la-mata'
     | '/en/car-rental-orihuela-costa'
     | '/en/car-rental-torrevieja'
+    | '/pl/blog'
     | '/pl/wynajem-samochodow-alicante'
     | '/pl/wynajem-samochodow-elche'
     | '/pl/wynajem-samochodow-guardamar'
@@ -347,6 +425,8 @@ export interface FileRouteTypes {
     | '/ru/arenda-avto-la-mata'
     | '/ru/arenda-avto-orihuela-kosta'
     | '/ru/arenda-avto-torrevieha'
+    | '/ru/blog'
+    | '/ua/blog'
     | '/ua/orenda-avto-aeroport-alikante'
     | '/ua/orenda-avto-alikante'
     | '/ua/orenda-avto-elche'
@@ -354,12 +434,17 @@ export interface FileRouteTypes {
     | '/ua/orenda-avto-la-mata'
     | '/ua/orenda-avto-orihuela-kosta'
     | '/ua/orenda-avto-torrevieha'
+    | '/en/blog/car-rental-costa-blanca-no-credit-card'
+    | '/pl/blog/wynajem-auta-costa-blanca-bez-karty-kredytowej'
+    | '/ru/blog/arenda-avto-kosta-blanka-bez-blokirovki-karty'
+    | '/ua/blog/orenda-avto-kosta-blanka-bez-blokuvannya-kartky'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/pl'
     | '/ru'
     | '/ua'
+    | '/en/blog'
     | '/en/car-rental-alicante'
     | '/en/car-rental-alicante-airport'
     | '/en/car-rental-elche'
@@ -367,6 +452,7 @@ export interface FileRouteTypes {
     | '/en/car-rental-la-mata'
     | '/en/car-rental-orihuela-costa'
     | '/en/car-rental-torrevieja'
+    | '/pl/blog'
     | '/pl/wynajem-samochodow-alicante'
     | '/pl/wynajem-samochodow-elche'
     | '/pl/wynajem-samochodow-guardamar'
@@ -381,6 +467,8 @@ export interface FileRouteTypes {
     | '/ru/arenda-avto-la-mata'
     | '/ru/arenda-avto-orihuela-kosta'
     | '/ru/arenda-avto-torrevieha'
+    | '/ru/blog'
+    | '/ua/blog'
     | '/ua/orenda-avto-aeroport-alikante'
     | '/ua/orenda-avto-alikante'
     | '/ua/orenda-avto-elche'
@@ -388,12 +476,17 @@ export interface FileRouteTypes {
     | '/ua/orenda-avto-la-mata'
     | '/ua/orenda-avto-orihuela-kosta'
     | '/ua/orenda-avto-torrevieha'
+    | '/en/blog/car-rental-costa-blanca-no-credit-card'
+    | '/pl/blog/wynajem-auta-costa-blanca-bez-karty-kredytowej'
+    | '/ru/blog/arenda-avto-kosta-blanka-bez-blokirovki-karty'
+    | '/ua/blog/orenda-avto-kosta-blanka-bez-blokuvannya-kartky'
   id:
     | '__root__'
     | '/'
     | '/pl'
     | '/ru'
     | '/ua'
+    | '/en_/blog'
     | '/en_/car-rental-alicante'
     | '/en_/car-rental-alicante-airport'
     | '/en_/car-rental-elche'
@@ -401,6 +494,7 @@ export interface FileRouteTypes {
     | '/en_/car-rental-la-mata'
     | '/en_/car-rental-orihuela-costa'
     | '/en_/car-rental-torrevieja'
+    | '/pl_/blog'
     | '/pl_/wynajem-samochodow-alicante'
     | '/pl_/wynajem-samochodow-elche'
     | '/pl_/wynajem-samochodow-guardamar'
@@ -415,6 +509,8 @@ export interface FileRouteTypes {
     | '/ru_/arenda-avto-la-mata'
     | '/ru_/arenda-avto-orihuela-kosta'
     | '/ru_/arenda-avto-torrevieha'
+    | '/ru_/blog'
+    | '/ua_/blog'
     | '/ua_/orenda-avto-aeroport-alikante'
     | '/ua_/orenda-avto-alikante'
     | '/ua_/orenda-avto-elche'
@@ -422,6 +518,10 @@ export interface FileRouteTypes {
     | '/ua_/orenda-avto-la-mata'
     | '/ua_/orenda-avto-orihuela-kosta'
     | '/ua_/orenda-avto-torrevieha'
+    | '/en_/blog_/car-rental-costa-blanca-no-credit-card'
+    | '/pl_/blog_/wynajem-auta-costa-blanca-bez-karty-kredytowej'
+    | '/ru_/blog_/arenda-avto-kosta-blanka-bez-blokirovki-karty'
+    | '/ua_/blog_/orenda-avto-kosta-blanka-bez-blokuvannya-kartky'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -429,6 +529,7 @@ export interface RootRouteChildren {
   PlRoute: typeof PlRoute
   RuRoute: typeof RuRoute
   UaRoute: typeof UaRoute
+  EnBlogRoute: typeof EnBlogRoute
   EnCarRentalAlicanteRoute: typeof EnCarRentalAlicanteRoute
   EnCarRentalAlicanteAirportRoute: typeof EnCarRentalAlicanteAirportRoute
   EnCarRentalElcheRoute: typeof EnCarRentalElcheRoute
@@ -436,6 +537,7 @@ export interface RootRouteChildren {
   EnCarRentalLaMataRoute: typeof EnCarRentalLaMataRoute
   EnCarRentalOrihuelaCostaRoute: typeof EnCarRentalOrihuelaCostaRoute
   EnCarRentalTorreviejaRoute: typeof EnCarRentalTorreviejaRoute
+  PlBlogRoute: typeof PlBlogRoute
   PlWynajemSamochodowAlicanteRoute: typeof PlWynajemSamochodowAlicanteRoute
   PlWynajemSamochodowElcheRoute: typeof PlWynajemSamochodowElcheRoute
   PlWynajemSamochodowGuardamarRoute: typeof PlWynajemSamochodowGuardamarRoute
@@ -450,6 +552,8 @@ export interface RootRouteChildren {
   RuArendaAvtoLaMataRoute: typeof RuArendaAvtoLaMataRoute
   RuArendaAvtoOrihuelaKostaRoute: typeof RuArendaAvtoOrihuelaKostaRoute
   RuArendaAvtoTorreviehaRoute: typeof RuArendaAvtoTorreviehaRoute
+  RuBlogRoute: typeof RuBlogRoute
+  UaBlogRoute: typeof UaBlogRoute
   UaOrendaAvtoAeroportAlikanteRoute: typeof UaOrendaAvtoAeroportAlikanteRoute
   UaOrendaAvtoAlikanteRoute: typeof UaOrendaAvtoAlikanteRoute
   UaOrendaAvtoElcheRoute: typeof UaOrendaAvtoElcheRoute
@@ -457,6 +561,10 @@ export interface RootRouteChildren {
   UaOrendaAvtoLaMataRoute: typeof UaOrendaAvtoLaMataRoute
   UaOrendaAvtoOrihuelaKostaRoute: typeof UaOrendaAvtoOrihuelaKostaRoute
   UaOrendaAvtoTorreviehaRoute: typeof UaOrendaAvtoTorreviehaRoute
+  EnBlogCarRentalCostaBlancaNoCreditCardRoute: typeof EnBlogCarRentalCostaBlancaNoCreditCardRoute
+  PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute: typeof PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute
+  RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRoute: typeof RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRoute
+  UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute: typeof UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -487,6 +595,13 @@ declare module '@tanstack/react-router' {
       path: '/ua'
       fullPath: '/ua'
       preLoaderRoute: typeof UaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/blog': {
+      id: '/en_/blog'
+      path: '/en/blog'
+      fullPath: '/en/blog'
+      preLoaderRoute: typeof EnBlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en_/car-rental-alicante': {
@@ -536,6 +651,13 @@ declare module '@tanstack/react-router' {
       path: '/en/car-rental-torrevieja'
       fullPath: '/en/car-rental-torrevieja'
       preLoaderRoute: typeof EnCarRentalTorreviejaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl_/blog': {
+      id: '/pl_/blog'
+      path: '/pl/blog'
+      fullPath: '/pl/blog'
+      preLoaderRoute: typeof PlBlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pl_/wynajem-samochodow-alicante': {
@@ -636,6 +758,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RuArendaAvtoTorreviehaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ru_/blog': {
+      id: '/ru_/blog'
+      path: '/ru/blog'
+      fullPath: '/ru/blog'
+      preLoaderRoute: typeof RuBlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ua_/blog': {
+      id: '/ua_/blog'
+      path: '/ua/blog'
+      fullPath: '/ua/blog'
+      preLoaderRoute: typeof UaBlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ua_/orenda-avto-aeroport-alikante': {
       id: '/ua_/orenda-avto-aeroport-alikante'
       path: '/ua/orenda-avto-aeroport-alikante'
@@ -685,6 +821,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UaOrendaAvtoTorreviehaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en_/blog_/car-rental-costa-blanca-no-credit-card': {
+      id: '/en_/blog_/car-rental-costa-blanca-no-credit-card'
+      path: '/en/blog/car-rental-costa-blanca-no-credit-card'
+      fullPath: '/en/blog/car-rental-costa-blanca-no-credit-card'
+      preLoaderRoute: typeof EnBlogCarRentalCostaBlancaNoCreditCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl_/blog_/wynajem-auta-costa-blanca-bez-karty-kredytowej': {
+      id: '/pl_/blog_/wynajem-auta-costa-blanca-bez-karty-kredytowej'
+      path: '/pl/blog/wynajem-auta-costa-blanca-bez-karty-kredytowej'
+      fullPath: '/pl/blog/wynajem-auta-costa-blanca-bez-karty-kredytowej'
+      preLoaderRoute: typeof PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ru_/blog_/arenda-avto-kosta-blanka-bez-blokirovki-karty': {
+      id: '/ru_/blog_/arenda-avto-kosta-blanka-bez-blokirovki-karty'
+      path: '/ru/blog/arenda-avto-kosta-blanka-bez-blokirovki-karty'
+      fullPath: '/ru/blog/arenda-avto-kosta-blanka-bez-blokirovki-karty'
+      preLoaderRoute: typeof RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ua_/blog_/orenda-avto-kosta-blanka-bez-blokuvannya-kartky': {
+      id: '/ua_/blog_/orenda-avto-kosta-blanka-bez-blokuvannya-kartky'
+      path: '/ua/blog/orenda-avto-kosta-blanka-bez-blokuvannya-kartky'
+      fullPath: '/ua/blog/orenda-avto-kosta-blanka-bez-blokuvannya-kartky'
+      preLoaderRoute: typeof UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -693,6 +857,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlRoute: PlRoute,
   RuRoute: RuRoute,
   UaRoute: UaRoute,
+  EnBlogRoute: EnBlogRoute,
   EnCarRentalAlicanteRoute: EnCarRentalAlicanteRoute,
   EnCarRentalAlicanteAirportRoute: EnCarRentalAlicanteAirportRoute,
   EnCarRentalElcheRoute: EnCarRentalElcheRoute,
@@ -700,6 +865,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnCarRentalLaMataRoute: EnCarRentalLaMataRoute,
   EnCarRentalOrihuelaCostaRoute: EnCarRentalOrihuelaCostaRoute,
   EnCarRentalTorreviejaRoute: EnCarRentalTorreviejaRoute,
+  PlBlogRoute: PlBlogRoute,
   PlWynajemSamochodowAlicanteRoute: PlWynajemSamochodowAlicanteRoute,
   PlWynajemSamochodowElcheRoute: PlWynajemSamochodowElcheRoute,
   PlWynajemSamochodowGuardamarRoute: PlWynajemSamochodowGuardamarRoute,
@@ -715,6 +881,8 @@ const rootRouteChildren: RootRouteChildren = {
   RuArendaAvtoLaMataRoute: RuArendaAvtoLaMataRoute,
   RuArendaAvtoOrihuelaKostaRoute: RuArendaAvtoOrihuelaKostaRoute,
   RuArendaAvtoTorreviehaRoute: RuArendaAvtoTorreviehaRoute,
+  RuBlogRoute: RuBlogRoute,
+  UaBlogRoute: UaBlogRoute,
   UaOrendaAvtoAeroportAlikanteRoute: UaOrendaAvtoAeroportAlikanteRoute,
   UaOrendaAvtoAlikanteRoute: UaOrendaAvtoAlikanteRoute,
   UaOrendaAvtoElcheRoute: UaOrendaAvtoElcheRoute,
@@ -722,6 +890,14 @@ const rootRouteChildren: RootRouteChildren = {
   UaOrendaAvtoLaMataRoute: UaOrendaAvtoLaMataRoute,
   UaOrendaAvtoOrihuelaKostaRoute: UaOrendaAvtoOrihuelaKostaRoute,
   UaOrendaAvtoTorreviehaRoute: UaOrendaAvtoTorreviehaRoute,
+  EnBlogCarRentalCostaBlancaNoCreditCardRoute:
+    EnBlogCarRentalCostaBlancaNoCreditCardRoute,
+  PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute:
+    PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute,
+  RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRoute:
+    RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRoute,
+  UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute:
+    UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { blogIndexPaths, blogNav } from "@/lib/blog";
 import { fleet, type Lang } from "@/lib/copy";
 import { airportStructuredData } from "@/lib/seo";
 import { airportCopy, airportLangs, airportPaths } from "@/lib/airport";
@@ -166,6 +167,7 @@ export function AirportPage({ lang }: { lang: Lang }) {
           {" · "}
           <a href={alicantePaths[lang]}>{alicanteCopy[lang].h1}</a>
         </p>
+        <p className="mt-3"><a href={blogIndexPaths[lang]}>{blogNav[lang]}</a></p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <a href="https://www.instagram.com/viktoriiarental" rel="noopener noreferrer">Instagram</a>
           <a href="https://www.facebook.com/share/1AB1PbK7kR/" rel="noopener noreferrer">Facebook</a>

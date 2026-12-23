@@ -6,6 +6,7 @@ import { guardamarCopy, guardamarLangs, guardamarPaths } from "@/lib/guardamar";
 import { lamataCopy, lamataLangs, lamataPaths } from "@/lib/lamata";
 import { elcheCopy, elcheLangs, elchePaths } from "@/lib/elche";
 import { alicanteCopy, alicanteLangs, alicantePaths } from "@/lib/alicante";
+import { BLOG_DATE, articleCopy, articlePaths, blogIndexCopy, blogIndexPaths, blogLangs } from "@/lib/blog";
 
 export const SITE = "https://viktoriiacar.rentals";
 
@@ -492,6 +493,75 @@ export function alicanteStructuredData(lang: Lang) {
         },
         areaServed: ["Alicante", "Playa de San Juan", "Cabo de las Huertas", "Albufereta", "El Campello", "Alicante Airport"],
         inLanguage: alicanteLangs.find((item) => item.id === lang)!.hreflang,
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: t.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+}
+
+function blogLinks(paths: Record<Lang, string>) {
+  return [
+    ...blogLangs.map((item) => ({
+      rel: "alternate",
+      hrefLang: item.hreflang,
+      href: `${SITE}${paths[item.id]}`,
+    })),
+    { rel: "alternate", hrefLang: "x-default", href: `${SITE}${paths.en}` },
+  ];
+}
+
+export function blogIndexHead(lang: Lang) {
+  const t = blogIndexCopy[lang];
+  const url = `${SITE}${blogIndexPaths[lang]}`;
+  return {
+    meta: [
+      { title: t.title },
+      { name: "description", content: t.description },
+      { name: "robots", content: "index,follow" },
+    ],
+    links: [{ rel: "canonical", href: url }, ...blogLinks(blogIndexPaths)],
+  };
+}
+
+export function articleHead(lang: Lang) {
+  const t = articleCopy[lang];
+  const url = `${SITE}${articlePaths[lang]}`;
+  return {
+    meta: [
+      { title: t.title },
+      { name: "description", content: t.description },
+      { name: "robots", content: "index,follow" },
+      { property: "article:published_time", content: BLOG_DATE },
+    ],
+    links: [{ rel: "canonical", href: url }, ...blogLinks(articlePaths)],
+  };
+}
+
+export function articleStructuredData(lang: Lang) {
+  const t = articleCopy[lang];
+  const url = `${SITE}${articlePaths[lang]}`;
+  const language = blogLangs.find((item) => item.id === lang)!.hreflang;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: t.h1,
+        description: t.description,
+        datePublished: BLOG_DATE,
+        dateModified: BLOG_DATE,
+        inLanguage: language,
+        mainEntityOfPage: url,
+        url,
+        author: { "@type": "Organization", name: "Viktoriia Rental Car Spain", url: SITE },
+        publisher: { "@type": "Organization", name: "Viktoriia Rental Car Spain", url: SITE },
       },
       {
         "@type": "FAQPage",
