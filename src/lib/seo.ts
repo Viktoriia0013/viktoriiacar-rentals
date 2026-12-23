@@ -8,6 +8,7 @@ import { elcheCopy, elcheLangs, elchePaths } from "@/lib/elche";
 import { alicanteCopy, alicanteLangs, alicantePaths } from "@/lib/alicante";
 import { BLOG_DATE, articleCopy, articlePaths, blogIndexCopy, blogIndexPaths, blogLangs } from "@/lib/blog";
 import { TRANSFER_DATE, transferCopy, transferPaths } from "@/lib/transfer";
+import { CHILDSEAT_DATE, childSeatCopy, childSeatPaths } from "@/lib/childseat";
 
 export const SITE = "https://viktoriiacar.rentals";
 
@@ -603,6 +604,51 @@ export function transferStructuredData(lang: Lang) {
         description: t.description,
         datePublished: TRANSFER_DATE,
         dateModified: TRANSFER_DATE,
+        inLanguage: language,
+        mainEntityOfPage: url,
+        url,
+        author: { "@type": "Organization", name: "Viktoriia Rental Car Spain", url: SITE },
+        publisher: { "@type": "Organization", name: "Viktoriia Rental Car Spain", url: SITE },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: t.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+}
+
+export function childSeatHead(lang: Lang) {
+  const t = childSeatCopy[lang];
+  const url = `${SITE}${childSeatPaths[lang]}`;
+  return {
+    meta: [
+      { title: t.title },
+      { name: "description", content: t.description },
+      { name: "robots", content: "index,follow" },
+      { property: "article:published_time", content: CHILDSEAT_DATE },
+    ],
+    links: [{ rel: "canonical", href: url }, ...blogLinks(childSeatPaths)],
+  };
+}
+
+export function childSeatStructuredData(lang: Lang) {
+  const t = childSeatCopy[lang];
+  const url = `${SITE}${childSeatPaths[lang]}`;
+  const language = blogLangs.find((item) => item.id === lang)!.hreflang;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: t.h1,
+        description: t.description,
+        datePublished: CHILDSEAT_DATE,
+        dateModified: CHILDSEAT_DATE,
         inLanguage: language,
         mainEntityOfPage: url,
         url,
