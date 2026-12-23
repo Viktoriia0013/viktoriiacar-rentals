@@ -6,6 +6,7 @@ import { airportCopy, airportPaths } from "@/lib/airport";
 import { orihuelaCopy, orihuelaPaths } from "@/lib/orihuela";
 import { guardamarCopy, guardamarPaths } from "@/lib/guardamar";
 import { lamataCopy, lamataPaths } from "@/lib/lamata";
+import { elcheCopy, elchePaths } from "@/lib/elche";
 
 export function HomePage({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<number | null>(0);
@@ -124,6 +125,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <a href={orihuelaPaths[lang]} className="text-sm font-medium text-sea">{orihuelaCopy[lang].h1}</a>
               <a href={guardamarPaths[lang]} className="text-sm font-medium text-sea">{guardamarCopy[lang].h1}</a>
               <a href={lamataPaths[lang]} className="text-sm font-medium text-sea">{lamataCopy[lang].h1}</a>
+              <a href={elchePaths[lang]} className="text-sm font-medium text-sea">{elcheCopy[lang].h1}</a>
             </p>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -270,6 +272,8 @@ export function HomePage({ lang }: { lang: Lang }) {
           <a href={guardamarPaths[lang]}>{guardamarCopy[lang].h1}</a>
           {" · "}
           <a href={lamataPaths[lang]}>{lamataCopy[lang].h1}</a>
+          {" · "}
+          <a href={elchePaths[lang]}>{elcheCopy[lang].h1}</a>
         </p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <a href="https://www.instagram.com/viktoriiarental" rel="noopener noreferrer">Instagram</a>

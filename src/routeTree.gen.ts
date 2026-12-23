@@ -14,21 +14,25 @@ import { Route as PlRouteImport } from './routes/pl'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as UaRouteImport } from './routes/ua'
 import { Route as EnCarRentalAlicanteAirportRouteImport } from './routes/en_.car-rental-alicante-airport'
+import { Route as EnCarRentalElcheRouteImport } from './routes/en_.car-rental-elche'
 import { Route as EnCarRentalGuardamarRouteImport } from './routes/en_.car-rental-guardamar'
 import { Route as EnCarRentalLaMataRouteImport } from './routes/en_.car-rental-la-mata'
 import { Route as EnCarRentalOrihuelaCostaRouteImport } from './routes/en_.car-rental-orihuela-costa'
 import { Route as EnCarRentalTorreviejaRouteImport } from './routes/en_.car-rental-torrevieja'
+import { Route as PlWynajemSamochodowElcheRouteImport } from './routes/pl_.wynajem-samochodow-elche'
 import { Route as PlWynajemSamochodowGuardamarRouteImport } from './routes/pl_.wynajem-samochodow-guardamar'
 import { Route as PlWynajemSamochodowLaMataRouteImport } from './routes/pl_.wynajem-samochodow-la-mata'
 import { Route as PlWynajemSamochodowLotniskoAlicanteRouteImport } from './routes/pl_.wynajem-samochodow-lotnisko-alicante'
 import { Route as PlWynajemSamochodowOrihuelaCostaRouteImport } from './routes/pl_.wynajem-samochodow-orihuela-costa'
 import { Route as PlWynajemSamochodowTorreviejaRouteImport } from './routes/pl_.wynajem-samochodow-torrevieja'
 import { Route as RuArendaAvtoAeroportAlikanteRouteImport } from './routes/ru_.arenda-avto-aeroport-alikante'
+import { Route as RuArendaAvtoElcheRouteImport } from './routes/ru_.arenda-avto-elche'
 import { Route as RuArendaAvtoGvardamarRouteImport } from './routes/ru_.arenda-avto-gvardamar'
 import { Route as RuArendaAvtoLaMataRouteImport } from './routes/ru_.arenda-avto-la-mata'
 import { Route as RuArendaAvtoOrihuelaKostaRouteImport } from './routes/ru_.arenda-avto-orihuela-kosta'
 import { Route as RuArendaAvtoTorreviehaRouteImport } from './routes/ru_.arenda-avto-torrevieha'
 import { Route as UaOrendaAvtoAeroportAlikanteRouteImport } from './routes/ua_.orenda-avto-aeroport-alikante'
+import { Route as UaOrendaAvtoElcheRouteImport } from './routes/ua_.orenda-avto-elche'
 import { Route as UaOrendaAvtoGvardamarRouteImport } from './routes/ua_.orenda-avto-gvardamar'
 import { Route as UaOrendaAvtoLaMataRouteImport } from './routes/ua_.orenda-avto-la-mata'
 import { Route as UaOrendaAvtoOrihuelaKostaRouteImport } from './routes/ua_.orenda-avto-orihuela-kosta'
@@ -60,6 +64,11 @@ const EnCarRentalAlicanteAirportRoute =
     path: '/en/car-rental-alicante-airport',
     getParentRoute: () => rootRouteImport,
   } as any)
+const EnCarRentalElcheRoute = EnCarRentalElcheRouteImport.update({
+  id: '/en_/car-rental-elche',
+  path: '/en/car-rental-elche',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnCarRentalGuardamarRoute = EnCarRentalGuardamarRouteImport.update({
   id: '/en_/car-rental-guardamar',
   path: '/en/car-rental-guardamar',
@@ -81,6 +90,12 @@ const EnCarRentalTorreviejaRoute = EnCarRentalTorreviejaRouteImport.update({
   path: '/en/car-rental-torrevieja',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlWynajemSamochodowElcheRoute =
+  PlWynajemSamochodowElcheRouteImport.update({
+    id: '/pl_/wynajem-samochodow-elche',
+    path: '/pl/wynajem-samochodow-elche',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PlWynajemSamochodowGuardamarRoute =
   PlWynajemSamochodowGuardamarRouteImport.update({
     id: '/pl_/wynajem-samochodow-guardamar',
@@ -117,6 +132,11 @@ const RuArendaAvtoAeroportAlikanteRoute =
     path: '/ru/arenda-avto-aeroport-alikante',
     getParentRoute: () => rootRouteImport,
   } as any)
+const RuArendaAvtoElcheRoute = RuArendaAvtoElcheRouteImport.update({
+  id: '/ru_/arenda-avto-elche',
+  path: '/ru/arenda-avto-elche',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RuArendaAvtoGvardamarRoute = RuArendaAvtoGvardamarRouteImport.update({
   id: '/ru_/arenda-avto-gvardamar',
   path: '/ru/arenda-avto-gvardamar',
@@ -144,6 +164,11 @@ const UaOrendaAvtoAeroportAlikanteRoute =
     path: '/ua/orenda-avto-aeroport-alikante',
     getParentRoute: () => rootRouteImport,
   } as any)
+const UaOrendaAvtoElcheRoute = UaOrendaAvtoElcheRouteImport.update({
+  id: '/ua_/orenda-avto-elche',
+  path: '/ua/orenda-avto-elche',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UaOrendaAvtoGvardamarRoute = UaOrendaAvtoGvardamarRouteImport.update({
   id: '/ua_/orenda-avto-gvardamar',
   path: '/ua/orenda-avto-gvardamar',
@@ -172,21 +197,25 @@ export interface FileRoutesByFullPath {
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
   '/en/car-rental-alicante-airport': typeof EnCarRentalAlicanteAirportRoute
+  '/en/car-rental-elche': typeof EnCarRentalElcheRoute
   '/en/car-rental-guardamar': typeof EnCarRentalGuardamarRoute
   '/en/car-rental-la-mata': typeof EnCarRentalLaMataRoute
   '/en/car-rental-orihuela-costa': typeof EnCarRentalOrihuelaCostaRoute
   '/en/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
+  '/pl/wynajem-samochodow-elche': typeof PlWynajemSamochodowElcheRoute
   '/pl/wynajem-samochodow-guardamar': typeof PlWynajemSamochodowGuardamarRoute
   '/pl/wynajem-samochodow-la-mata': typeof PlWynajemSamochodowLaMataRoute
   '/pl/wynajem-samochodow-lotnisko-alicante': typeof PlWynajemSamochodowLotniskoAlicanteRoute
   '/pl/wynajem-samochodow-orihuela-costa': typeof PlWynajemSamochodowOrihuelaCostaRoute
   '/pl/wynajem-samochodow-torrevieja': typeof PlWynajemSamochodowTorreviejaRoute
   '/ru/arenda-avto-aeroport-alikante': typeof RuArendaAvtoAeroportAlikanteRoute
+  '/ru/arenda-avto-elche': typeof RuArendaAvtoElcheRoute
   '/ru/arenda-avto-gvardamar': typeof RuArendaAvtoGvardamarRoute
   '/ru/arenda-avto-la-mata': typeof RuArendaAvtoLaMataRoute
   '/ru/arenda-avto-orihuela-kosta': typeof RuArendaAvtoOrihuelaKostaRoute
   '/ru/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
   '/ua/orenda-avto-aeroport-alikante': typeof UaOrendaAvtoAeroportAlikanteRoute
+  '/ua/orenda-avto-elche': typeof UaOrendaAvtoElcheRoute
   '/ua/orenda-avto-gvardamar': typeof UaOrendaAvtoGvardamarRoute
   '/ua/orenda-avto-la-mata': typeof UaOrendaAvtoLaMataRoute
   '/ua/orenda-avto-orihuela-kosta': typeof UaOrendaAvtoOrihuelaKostaRoute
@@ -198,21 +227,25 @@ export interface FileRoutesByTo {
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
   '/en/car-rental-alicante-airport': typeof EnCarRentalAlicanteAirportRoute
+  '/en/car-rental-elche': typeof EnCarRentalElcheRoute
   '/en/car-rental-guardamar': typeof EnCarRentalGuardamarRoute
   '/en/car-rental-la-mata': typeof EnCarRentalLaMataRoute
   '/en/car-rental-orihuela-costa': typeof EnCarRentalOrihuelaCostaRoute
   '/en/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
+  '/pl/wynajem-samochodow-elche': typeof PlWynajemSamochodowElcheRoute
   '/pl/wynajem-samochodow-guardamar': typeof PlWynajemSamochodowGuardamarRoute
   '/pl/wynajem-samochodow-la-mata': typeof PlWynajemSamochodowLaMataRoute
   '/pl/wynajem-samochodow-lotnisko-alicante': typeof PlWynajemSamochodowLotniskoAlicanteRoute
   '/pl/wynajem-samochodow-orihuela-costa': typeof PlWynajemSamochodowOrihuelaCostaRoute
   '/pl/wynajem-samochodow-torrevieja': typeof PlWynajemSamochodowTorreviejaRoute
   '/ru/arenda-avto-aeroport-alikante': typeof RuArendaAvtoAeroportAlikanteRoute
+  '/ru/arenda-avto-elche': typeof RuArendaAvtoElcheRoute
   '/ru/arenda-avto-gvardamar': typeof RuArendaAvtoGvardamarRoute
   '/ru/arenda-avto-la-mata': typeof RuArendaAvtoLaMataRoute
   '/ru/arenda-avto-orihuela-kosta': typeof RuArendaAvtoOrihuelaKostaRoute
   '/ru/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
   '/ua/orenda-avto-aeroport-alikante': typeof UaOrendaAvtoAeroportAlikanteRoute
+  '/ua/orenda-avto-elche': typeof UaOrendaAvtoElcheRoute
   '/ua/orenda-avto-gvardamar': typeof UaOrendaAvtoGvardamarRoute
   '/ua/orenda-avto-la-mata': typeof UaOrendaAvtoLaMataRoute
   '/ua/orenda-avto-orihuela-kosta': typeof UaOrendaAvtoOrihuelaKostaRoute
@@ -225,21 +258,25 @@ export interface FileRoutesById {
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
   '/en_/car-rental-alicante-airport': typeof EnCarRentalAlicanteAirportRoute
+  '/en_/car-rental-elche': typeof EnCarRentalElcheRoute
   '/en_/car-rental-guardamar': typeof EnCarRentalGuardamarRoute
   '/en_/car-rental-la-mata': typeof EnCarRentalLaMataRoute
   '/en_/car-rental-orihuela-costa': typeof EnCarRentalOrihuelaCostaRoute
   '/en_/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
+  '/pl_/wynajem-samochodow-elche': typeof PlWynajemSamochodowElcheRoute
   '/pl_/wynajem-samochodow-guardamar': typeof PlWynajemSamochodowGuardamarRoute
   '/pl_/wynajem-samochodow-la-mata': typeof PlWynajemSamochodowLaMataRoute
   '/pl_/wynajem-samochodow-lotnisko-alicante': typeof PlWynajemSamochodowLotniskoAlicanteRoute
   '/pl_/wynajem-samochodow-orihuela-costa': typeof PlWynajemSamochodowOrihuelaCostaRoute
   '/pl_/wynajem-samochodow-torrevieja': typeof PlWynajemSamochodowTorreviejaRoute
   '/ru_/arenda-avto-aeroport-alikante': typeof RuArendaAvtoAeroportAlikanteRoute
+  '/ru_/arenda-avto-elche': typeof RuArendaAvtoElcheRoute
   '/ru_/arenda-avto-gvardamar': typeof RuArendaAvtoGvardamarRoute
   '/ru_/arenda-avto-la-mata': typeof RuArendaAvtoLaMataRoute
   '/ru_/arenda-avto-orihuela-kosta': typeof RuArendaAvtoOrihuelaKostaRoute
   '/ru_/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
   '/ua_/orenda-avto-aeroport-alikante': typeof UaOrendaAvtoAeroportAlikanteRoute
+  '/ua_/orenda-avto-elche': typeof UaOrendaAvtoElcheRoute
   '/ua_/orenda-avto-gvardamar': typeof UaOrendaAvtoGvardamarRoute
   '/ua_/orenda-avto-la-mata': typeof UaOrendaAvtoLaMataRoute
   '/ua_/orenda-avto-orihuela-kosta': typeof UaOrendaAvtoOrihuelaKostaRoute
@@ -253,21 +290,25 @@ export interface FileRouteTypes {
     | '/ru'
     | '/ua'
     | '/en/car-rental-alicante-airport'
+    | '/en/car-rental-elche'
     | '/en/car-rental-guardamar'
     | '/en/car-rental-la-mata'
     | '/en/car-rental-orihuela-costa'
     | '/en/car-rental-torrevieja'
+    | '/pl/wynajem-samochodow-elche'
     | '/pl/wynajem-samochodow-guardamar'
     | '/pl/wynajem-samochodow-la-mata'
     | '/pl/wynajem-samochodow-lotnisko-alicante'
     | '/pl/wynajem-samochodow-orihuela-costa'
     | '/pl/wynajem-samochodow-torrevieja'
     | '/ru/arenda-avto-aeroport-alikante'
+    | '/ru/arenda-avto-elche'
     | '/ru/arenda-avto-gvardamar'
     | '/ru/arenda-avto-la-mata'
     | '/ru/arenda-avto-orihuela-kosta'
     | '/ru/arenda-avto-torrevieha'
     | '/ua/orenda-avto-aeroport-alikante'
+    | '/ua/orenda-avto-elche'
     | '/ua/orenda-avto-gvardamar'
     | '/ua/orenda-avto-la-mata'
     | '/ua/orenda-avto-orihuela-kosta'
@@ -279,21 +320,25 @@ export interface FileRouteTypes {
     | '/ru'
     | '/ua'
     | '/en/car-rental-alicante-airport'
+    | '/en/car-rental-elche'
     | '/en/car-rental-guardamar'
     | '/en/car-rental-la-mata'
     | '/en/car-rental-orihuela-costa'
     | '/en/car-rental-torrevieja'
+    | '/pl/wynajem-samochodow-elche'
     | '/pl/wynajem-samochodow-guardamar'
     | '/pl/wynajem-samochodow-la-mata'
     | '/pl/wynajem-samochodow-lotnisko-alicante'
     | '/pl/wynajem-samochodow-orihuela-costa'
     | '/pl/wynajem-samochodow-torrevieja'
     | '/ru/arenda-avto-aeroport-alikante'
+    | '/ru/arenda-avto-elche'
     | '/ru/arenda-avto-gvardamar'
     | '/ru/arenda-avto-la-mata'
     | '/ru/arenda-avto-orihuela-kosta'
     | '/ru/arenda-avto-torrevieha'
     | '/ua/orenda-avto-aeroport-alikante'
+    | '/ua/orenda-avto-elche'
     | '/ua/orenda-avto-gvardamar'
     | '/ua/orenda-avto-la-mata'
     | '/ua/orenda-avto-orihuela-kosta'
@@ -305,21 +350,25 @@ export interface FileRouteTypes {
     | '/ru'
     | '/ua'
     | '/en_/car-rental-alicante-airport'
+    | '/en_/car-rental-elche'
     | '/en_/car-rental-guardamar'
     | '/en_/car-rental-la-mata'
     | '/en_/car-rental-orihuela-costa'
     | '/en_/car-rental-torrevieja'
+    | '/pl_/wynajem-samochodow-elche'
     | '/pl_/wynajem-samochodow-guardamar'
     | '/pl_/wynajem-samochodow-la-mata'
     | '/pl_/wynajem-samochodow-lotnisko-alicante'
     | '/pl_/wynajem-samochodow-orihuela-costa'
     | '/pl_/wynajem-samochodow-torrevieja'
     | '/ru_/arenda-avto-aeroport-alikante'
+    | '/ru_/arenda-avto-elche'
     | '/ru_/arenda-avto-gvardamar'
     | '/ru_/arenda-avto-la-mata'
     | '/ru_/arenda-avto-orihuela-kosta'
     | '/ru_/arenda-avto-torrevieha'
     | '/ua_/orenda-avto-aeroport-alikante'
+    | '/ua_/orenda-avto-elche'
     | '/ua_/orenda-avto-gvardamar'
     | '/ua_/orenda-avto-la-mata'
     | '/ua_/orenda-avto-orihuela-kosta'
@@ -332,21 +381,25 @@ export interface RootRouteChildren {
   RuRoute: typeof RuRoute
   UaRoute: typeof UaRoute
   EnCarRentalAlicanteAirportRoute: typeof EnCarRentalAlicanteAirportRoute
+  EnCarRentalElcheRoute: typeof EnCarRentalElcheRoute
   EnCarRentalGuardamarRoute: typeof EnCarRentalGuardamarRoute
   EnCarRentalLaMataRoute: typeof EnCarRentalLaMataRoute
   EnCarRentalOrihuelaCostaRoute: typeof EnCarRentalOrihuelaCostaRoute
   EnCarRentalTorreviejaRoute: typeof EnCarRentalTorreviejaRoute
+  PlWynajemSamochodowElcheRoute: typeof PlWynajemSamochodowElcheRoute
   PlWynajemSamochodowGuardamarRoute: typeof PlWynajemSamochodowGuardamarRoute
   PlWynajemSamochodowLaMataRoute: typeof PlWynajemSamochodowLaMataRoute
   PlWynajemSamochodowLotniskoAlicanteRoute: typeof PlWynajemSamochodowLotniskoAlicanteRoute
   PlWynajemSamochodowOrihuelaCostaRoute: typeof PlWynajemSamochodowOrihuelaCostaRoute
   PlWynajemSamochodowTorreviejaRoute: typeof PlWynajemSamochodowTorreviejaRoute
   RuArendaAvtoAeroportAlikanteRoute: typeof RuArendaAvtoAeroportAlikanteRoute
+  RuArendaAvtoElcheRoute: typeof RuArendaAvtoElcheRoute
   RuArendaAvtoGvardamarRoute: typeof RuArendaAvtoGvardamarRoute
   RuArendaAvtoLaMataRoute: typeof RuArendaAvtoLaMataRoute
   RuArendaAvtoOrihuelaKostaRoute: typeof RuArendaAvtoOrihuelaKostaRoute
   RuArendaAvtoTorreviehaRoute: typeof RuArendaAvtoTorreviehaRoute
   UaOrendaAvtoAeroportAlikanteRoute: typeof UaOrendaAvtoAeroportAlikanteRoute
+  UaOrendaAvtoElcheRoute: typeof UaOrendaAvtoElcheRoute
   UaOrendaAvtoGvardamarRoute: typeof UaOrendaAvtoGvardamarRoute
   UaOrendaAvtoLaMataRoute: typeof UaOrendaAvtoLaMataRoute
   UaOrendaAvtoOrihuelaKostaRoute: typeof UaOrendaAvtoOrihuelaKostaRoute
@@ -390,6 +443,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnCarRentalAlicanteAirportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en_/car-rental-elche': {
+      id: '/en_/car-rental-elche'
+      path: '/en/car-rental-elche'
+      fullPath: '/en/car-rental-elche'
+      preLoaderRoute: typeof EnCarRentalElcheRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en_/car-rental-guardamar': {
       id: '/en_/car-rental-guardamar'
       path: '/en/car-rental-guardamar'
@@ -416,6 +476,13 @@ declare module '@tanstack/react-router' {
       path: '/en/car-rental-torrevieja'
       fullPath: '/en/car-rental-torrevieja'
       preLoaderRoute: typeof EnCarRentalTorreviejaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl_/wynajem-samochodow-elche': {
+      id: '/pl_/wynajem-samochodow-elche'
+      path: '/pl/wynajem-samochodow-elche'
+      fullPath: '/pl/wynajem-samochodow-elche'
+      preLoaderRoute: typeof PlWynajemSamochodowElcheRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pl_/wynajem-samochodow-guardamar': {
@@ -460,6 +527,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RuArendaAvtoAeroportAlikanteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ru_/arenda-avto-elche': {
+      id: '/ru_/arenda-avto-elche'
+      path: '/ru/arenda-avto-elche'
+      fullPath: '/ru/arenda-avto-elche'
+      preLoaderRoute: typeof RuArendaAvtoElcheRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ru_/arenda-avto-gvardamar': {
       id: '/ru_/arenda-avto-gvardamar'
       path: '/ru/arenda-avto-gvardamar'
@@ -493,6 +567,13 @@ declare module '@tanstack/react-router' {
       path: '/ua/orenda-avto-aeroport-alikante'
       fullPath: '/ua/orenda-avto-aeroport-alikante'
       preLoaderRoute: typeof UaOrendaAvtoAeroportAlikanteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ua_/orenda-avto-elche': {
+      id: '/ua_/orenda-avto-elche'
+      path: '/ua/orenda-avto-elche'
+      fullPath: '/ua/orenda-avto-elche'
+      preLoaderRoute: typeof UaOrendaAvtoElcheRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ua_/orenda-avto-gvardamar': {
@@ -532,10 +613,12 @@ const rootRouteChildren: RootRouteChildren = {
   RuRoute: RuRoute,
   UaRoute: UaRoute,
   EnCarRentalAlicanteAirportRoute: EnCarRentalAlicanteAirportRoute,
+  EnCarRentalElcheRoute: EnCarRentalElcheRoute,
   EnCarRentalGuardamarRoute: EnCarRentalGuardamarRoute,
   EnCarRentalLaMataRoute: EnCarRentalLaMataRoute,
   EnCarRentalOrihuelaCostaRoute: EnCarRentalOrihuelaCostaRoute,
   EnCarRentalTorreviejaRoute: EnCarRentalTorreviejaRoute,
+  PlWynajemSamochodowElcheRoute: PlWynajemSamochodowElcheRoute,
   PlWynajemSamochodowGuardamarRoute: PlWynajemSamochodowGuardamarRoute,
   PlWynajemSamochodowLaMataRoute: PlWynajemSamochodowLaMataRoute,
   PlWynajemSamochodowLotniskoAlicanteRoute:
@@ -543,11 +626,13 @@ const rootRouteChildren: RootRouteChildren = {
   PlWynajemSamochodowOrihuelaCostaRoute: PlWynajemSamochodowOrihuelaCostaRoute,
   PlWynajemSamochodowTorreviejaRoute: PlWynajemSamochodowTorreviejaRoute,
   RuArendaAvtoAeroportAlikanteRoute: RuArendaAvtoAeroportAlikanteRoute,
+  RuArendaAvtoElcheRoute: RuArendaAvtoElcheRoute,
   RuArendaAvtoGvardamarRoute: RuArendaAvtoGvardamarRoute,
   RuArendaAvtoLaMataRoute: RuArendaAvtoLaMataRoute,
   RuArendaAvtoOrihuelaKostaRoute: RuArendaAvtoOrihuelaKostaRoute,
   RuArendaAvtoTorreviehaRoute: RuArendaAvtoTorreviehaRoute,
   UaOrendaAvtoAeroportAlikanteRoute: UaOrendaAvtoAeroportAlikanteRoute,
+  UaOrendaAvtoElcheRoute: UaOrendaAvtoElcheRoute,
   UaOrendaAvtoGvardamarRoute: UaOrendaAvtoGvardamarRoute,
   UaOrendaAvtoLaMataRoute: UaOrendaAvtoLaMataRoute,
   UaOrendaAvtoOrihuelaKostaRoute: UaOrendaAvtoOrihuelaKostaRoute,
