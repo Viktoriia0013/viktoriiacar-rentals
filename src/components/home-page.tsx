@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { copy, EMAIL, fleet, langs, MAPS, WA, type Lang } from "@/lib/copy";
+import { useState } from "react";
+import { copy, EMAIL, fleet, langs, MAPS, type Lang } from "@/lib/copy";
 import { structuredData } from "@/lib/seo";
 
 export function HomePage({ lang }: { lang: Lang }) {
@@ -9,11 +9,7 @@ export function HomePage({ lang }: { lang: Lang }) {
   const [car, setCar] = useState(fleet[0].name);
   const [note, setNote] = useState("");
   const t = copy[lang];
-
-  const waHref = useMemo(() => {
-    const text = `${t.waPrefill}\n${name}\n${dates}\n${car}\n${note}`.trim();
-    return `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
-  }, [t.waPrefill, name, dates, car, note]);
+  const waLink = "https://wa.me/34603984653";
 
   return (
     <div className="min-h-screen bg-sand text-ink">
@@ -70,7 +66,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   </nav>
                 </td>
                 <td style={{ paddingLeft: 8 }}>
-                  <a href="#contact" className="hidden min-h-11 items-center rounded-full bg-gold px-4 text-sm font-medium text-navy sm:inline-flex">
+                  <a href={waLink} className="hidden min-h-11 items-center rounded-full bg-gold px-4 text-sm font-medium text-navy sm:inline-flex">
                     {t.book}
                   </a>
                 </td>
@@ -92,7 +88,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               ))}
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`https://wa.me/${WA}`} className="inline-flex min-h-12 items-center rounded-full bg-navy px-5 text-paper">{t.book}</a>
+              <a href={waLink} className="inline-flex min-h-12 items-center rounded-full bg-navy px-5 text-paper">{t.book}</a>
               <a href="#fleet" className="inline-flex min-h-12 items-center rounded-full border border-navy px-5 text-navy">{t.nav.fleet}</a>
             </div>
           </div>
@@ -128,7 +124,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   <p className="mt-1 text-sm text-muted">{carItem.count} {t.units}</p>
                   <p className="mt-3 text-lg">{carItem.price ? <>{t.from} <span className="font-medium">€{carItem.price}</span> <span className="text-sm text-muted">{t.day}</span></> : <span className="text-base">{t.onRequest}</span>}</p>
                   <a
-                    href={`https://wa.me/${WA}?text=${encodeURIComponent(`${t.waPrefill} ${carItem.name}`)}`}
+                    href={waLink}
                     className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-sea"
                   >
                     {t.bookCar}
@@ -166,7 +162,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="rounded-[1.6rem] bg-navy p-8 text-paper">
             <p className="text-sm text-sand/70">Code</p>
             <p className="mt-2 font-display text-4xl tracking-wide text-gold">{t.code}</p>
-            <a href={waHref} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-gold px-5 font-medium text-navy">{t.book}</a>
+            <a href={waLink} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-gold px-5 font-medium text-navy">{t.book}</a>
           </div>
         </section>
 
@@ -215,7 +211,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <address className="mt-8 space-y-4 text-sm not-italic">
                 <p><span className="block text-sand/60">{t.office}</span>{t.address}</p>
                 <p><span className="block text-sand/60">{t.hours}</span>{t.hoursValue}</p>
-                <p><span className="block text-sand/60">WhatsApp</span><a href={`https://wa.me/${WA}`}>+34 603 98 46 53</a></p>
+                <p><span className="block text-sand/60">WhatsApp</span><a href={waLink}>+34 603 98 46 53</a></p>
                 <p><span className="block text-sand/60">Email</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
               </address>
             </div>
@@ -223,7 +219,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               className="space-y-3 rounded-[1.6rem] bg-paper p-5 text-ink"
               onSubmit={(e) => {
                 e.preventDefault();
-                window.open(waHref, "_blank", "noopener,noreferrer");
+                window.open(waLink, "_blank", "noopener,noreferrer");
               }}
             >
               <label className="block text-sm">
@@ -252,6 +248,11 @@ export function HomePage({ lang }: { lang: Lang }) {
       <footer className="px-4 py-6 text-center text-sm text-muted">
         <p>{t.footer}</p>
         <p className="mt-1">Calle de Pedro Lorca 114, Torrevieja · +34 603 98 46 53</p>
+        <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <a href="https://www.instagram.com/viktoriiarental" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/share/1AB1PbK7kR/" rel="noopener noreferrer">Facebook</a>
+          <a href={waLink} rel="noopener noreferrer">WhatsApp</a>
+        </p>
       </footer>
     </div>
   );
