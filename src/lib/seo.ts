@@ -7,6 +7,7 @@ import { lamataCopy, lamataLangs, lamataPaths } from "@/lib/lamata";
 import { elcheCopy, elcheLangs, elchePaths } from "@/lib/elche";
 import { alicanteCopy, alicanteLangs, alicantePaths } from "@/lib/alicante";
 import { BLOG_DATE, articleCopy, articlePaths, blogIndexCopy, blogIndexPaths, blogLangs } from "@/lib/blog";
+import { TRANSFER_DATE, transferCopy, transferPaths } from "@/lib/transfer";
 
 export const SITE = "https://viktoriiacar.rentals";
 
@@ -557,6 +558,51 @@ export function articleStructuredData(lang: Lang) {
         description: t.description,
         datePublished: BLOG_DATE,
         dateModified: BLOG_DATE,
+        inLanguage: language,
+        mainEntityOfPage: url,
+        url,
+        author: { "@type": "Organization", name: "Viktoriia Rental Car Spain", url: SITE },
+        publisher: { "@type": "Organization", name: "Viktoriia Rental Car Spain", url: SITE },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: t.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+}
+
+export function transferHead(lang: Lang) {
+  const t = transferCopy[lang];
+  const url = `${SITE}${transferPaths[lang]}`;
+  return {
+    meta: [
+      { title: t.title },
+      { name: "description", content: t.description },
+      { name: "robots", content: "index,follow" },
+      { property: "article:published_time", content: TRANSFER_DATE },
+    ],
+    links: [{ rel: "canonical", href: url }, ...blogLinks(transferPaths)],
+  };
+}
+
+export function transferStructuredData(lang: Lang) {
+  const t = transferCopy[lang];
+  const url = `${SITE}${transferPaths[lang]}`;
+  const language = blogLangs.find((item) => item.id === lang)!.hreflang;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: t.h1,
+        description: t.description,
+        datePublished: TRANSFER_DATE,
+        dateModified: TRANSFER_DATE,
         inLanguage: language,
         mainEntityOfPage: url,
         url,

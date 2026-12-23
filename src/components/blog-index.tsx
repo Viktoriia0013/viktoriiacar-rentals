@@ -1,5 +1,6 @@
 import type { Lang } from "@/lib/copy";
 import { articleCopy, articlePaths, blogIndexCopy, blogIndexPaths, blogLangs, blogNav } from "@/lib/blog";
+import { TRANSFER_DATE, transferCopy, transferPaths } from "@/lib/transfer";
 
 const WA_LINK = "https://wa.me/34603984653";
 const PHONE = "+34 603 984 653";
@@ -40,6 +41,14 @@ export function BlogIndex({ lang }: { lang: Lang }) {
       <main className="mx-auto max-w-3xl px-4 py-12">
         <h1 className="font-display text-5xl text-navy">{t.h1}</h1>
         <p className="mt-4 text-lg text-muted">{t.lead}</p>
+        <article className="mt-8 rounded-[1.25rem] border border-line bg-paper p-6">
+          <p className="text-sm text-muted"><time dateTime={TRANSFER_DATE}>{transferCopy[lang].dateLabel}</time></p>
+          <h2 className="mt-2 font-display text-3xl text-navy">
+            <a href={transferPaths[lang]}>{transferCopy[lang].h1}</a>
+          </h2>
+          <p className="mt-3 text-muted">{transferCopy[lang].description}</p>
+          <a href={transferPaths[lang]} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-sea">{t.read}</a>
+        </article>
         <article className="mt-8 rounded-[1.25rem] border border-line bg-paper p-6">
           <p className="text-sm text-muted"><time dateTime="2026-12-23">{article.dateLabel}</time></p>
           <h2 className="mt-2 font-display text-3xl text-navy">
