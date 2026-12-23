@@ -2,6 +2,7 @@ import { copy, EMAIL, fleet, langs, MAPS, WA, type Lang } from "@/lib/copy";
 import { cityCopy, cityLangs, cityPaths } from "@/lib/torrevieja";
 import { airportCopy, airportLangs, airportPaths } from "@/lib/airport";
 import { orihuelaCopy, orihuelaLangs, orihuelaPaths } from "@/lib/orihuela";
+import { guardamarCopy, guardamarLangs, guardamarPaths } from "@/lib/guardamar";
 
 export const SITE = "https://viktoriiacar.rentals";
 
@@ -260,6 +261,63 @@ export function orihuelaStructuredData(lang: Lang) {
         },
         areaServed: ["Orihuela Costa", "La Zenia", "Playa Flamenca", "Cabo Roig", "Punta Prima", "Villamartín", "Alicante Airport"],
         inLanguage: orihuelaLangs.find((item) => item.id === lang)!.hreflang,
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: t.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+}
+
+export function guardamarHead(lang: Lang) {
+  const t = guardamarCopy[lang];
+  const url = `${SITE}${guardamarPaths[lang]}`;
+  return {
+    meta: [
+      { title: t.title },
+      { name: "description", content: t.description },
+      { name: "robots", content: "index,follow" },
+    ],
+    links: [
+      { rel: "canonical", href: url },
+      ...guardamarLangs.map((item) => ({
+        rel: "alternate",
+        hrefLang: item.hreflang,
+        href: `${SITE}${guardamarPaths[item.id]}`,
+      })),
+      { rel: "alternate", hrefLang: "x-default", href: `${SITE}${guardamarPaths.en}` },
+    ],
+  };
+}
+
+export function guardamarStructuredData(lang: Lang) {
+  const t = guardamarCopy[lang];
+  const url = `${SITE}${guardamarPaths[lang]}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AutoRental",
+        name: "Viktoriia Rental Car Spain",
+        url,
+        image: `${SITE}/cars/yaris-cross.png`,
+        telephone: "+34603984653",
+        email: EMAIL,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Calle de Pedro Lorca 114",
+          addressLocality: "Torrevieja",
+          postalCode: "03182",
+          addressRegion: "Alicante",
+          addressCountry: "ES",
+        },
+        areaServed: ["Guardamar del Segura", "El Raso", "Ciudad Quesada", "La Mata", "Alicante Airport"],
+        inLanguage: guardamarLangs.find((item) => item.id === lang)!.hreflang,
       },
       {
         "@type": "FAQPage",
