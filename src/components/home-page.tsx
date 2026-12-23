@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { copy, EMAIL, fleet, langs, MAPS, WA, type Lang } from "@/lib/copy";
 import { structuredData } from "@/lib/seo";
@@ -38,35 +37,33 @@ export function HomePage({ lang }: { lang: Lang }) {
             <a href="#faq" className="hover:text-ink">{t.nav.faq}</a>
             <a href="#contact" className="hover:text-ink">{t.nav.contact}</a>
           </nav>
-          <div className="flex items-center gap-2">
-            <nav
-              aria-label="Languages"
-              className="flex rounded-full border border-line bg-sand p-1"
-              style={{ display: "flex", alignItems: "center", gap: 2, padding: 4, borderRadius: 999, border: "1px solid #e4dccf", background: "#f4efe6", flex: "none" }}
-            >
-              {langs.map((item) => (
-                <Link
+          <div className="flex items-center gap-2" style={{ display: "inline-block", width: "auto", marginLeft: "auto" }}>
+            <nav aria-label="Languages" style={{ display: "inline-block", width: "auto" }}>
+              {langs.map((item, index) => (
+                <a
                   key={item.id}
-                  to={item.path}
+                  href={item.path}
                   hrefLang={item.hreflang}
-                  className={`inline-flex min-h-9 items-center rounded-full px-2.5 text-xs font-medium ${lang === item.id ? "bg-navy text-paper" : "text-muted"}`}
+                  aria-current={lang === item.id ? "page" : undefined}
                   style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    minWidth: 36,
-                    minHeight: 36,
-                    padding: "0 10px",
+                    display: "inline-block",
+                    marginRight: index === langs.length - 1 ? 0 : 6,
+                    minWidth: 42,
+                    padding: "8px 12px",
                     borderRadius: 999,
+                    textAlign: "center",
                     textDecoration: "none",
                     fontSize: 12,
                     fontWeight: 600,
-                    background: lang === item.id ? "#0e2744" : "transparent",
+                    lineHeight: 1,
+                    boxSizing: "border-box",
+                    background: lang === item.id ? "#0e2744" : "#fffdf9",
                     color: lang === item.id ? "#fffdf9" : "#5c6675",
+                    border: lang === item.id ? "1px solid #0e2744" : "1px solid #e4dccf",
                   }}
                 >
                   {item.label}
-                </Link>
+                </a>
               ))}
             </nav>
             <a href="#contact" className="hidden min-h-11 items-center rounded-full bg-gold px-4 text-sm font-medium text-navy sm:inline-flex">
@@ -183,13 +180,13 @@ export function HomePage({ lang }: { lang: Lang }) {
               <div key={item.q}>
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between gap-4 py-4 text-left"
-                  style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "space-between", gap: 16, textAlign: "left", background: "transparent", border: 0, padding: "16px 0" }}
+                  className="w-full py-4 text-left"
+                  style={{ display: "table", width: "100%", tableLayout: "fixed", border: 0, background: "transparent", padding: "16px 0", textAlign: "left" }}
                   onClick={() => setOpen(open === i ? null : i)}
                   aria-expanded={open === i}
                 >
-                  <span className="font-medium">{item.q}</span>
-                  <span className="ml-auto shrink-0 text-gold" style={{ marginLeft: "auto", color: "#b8893d", flex: "none" }}>{open === i ? "–" : "+"}</span>
+                  <span className="font-medium" style={{ display: "table-cell", textAlign: "left", verticalAlign: "middle", paddingRight: 16 }}>{item.q}</span>
+                  <span style={{ display: "table-cell", width: 28, textAlign: "right", verticalAlign: "middle", color: "#b8893d", whiteSpace: "nowrap" }}>{open === i ? "–" : "+"}</span>
                 </button>
                 <p className={open === i ? "pb-4 text-sm leading-relaxed text-muted" : "sr-only"}>{item.a}</p>
               </div>

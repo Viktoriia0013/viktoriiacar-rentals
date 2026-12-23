@@ -32,15 +32,17 @@ export const Route = createRootRoute({
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              header > div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+              header > div{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;flex-wrap:wrap !important}
               header a{text-decoration:none}
               header nav[aria-label="Sections"]{display:none}
-              @media (min-width:768px){header nav[aria-label="Sections"]{display:flex;align-items:center;gap:20px}}
-              nav[aria-label="Languages"]{display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;flex:none}
-              nav[aria-label="Languages"] a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 10px;border-radius:999px;text-decoration:none}
-              nav[aria-label="Languages"] a[aria-current="page"]{background:#0e2744;color:#fffdf9}
-              #faq button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:transparent;border:0;padding:16px 0}
-              #faq button span:last-child{margin-left:auto;flex:none}
+              @media (min-width:768px){header nav[aria-label="Sections"]{display:flex !important;align-items:center;gap:20px}}
+              nav[aria-label="Languages"]{display:inline-block !important;width:auto !important;max-width:max-content !important;padding:0 !important;margin:0 !important;border:0 !important;background:transparent !important;white-space:normal !important}
+              nav[aria-label="Languages"] a{display:inline-block !important;margin:0 6px 0 0 !important;padding:8px 12px !important;border-radius:999px !important;text-decoration:none !important;border:1px solid #e4dccf !important;background:#fffdf9 !important;color:#5c6675 !important;font-size:12px !important;font-weight:600 !important;line-height:1 !important;min-width:42px !important;text-align:center !important;box-sizing:border-box !important}
+              nav[aria-label="Languages"] a:last-child{margin-right:0 !important}
+              nav[aria-label="Languages"] a[aria-current="page"]{background:#0e2744 !important;color:#fffdf9 !important;border-color:#0e2744 !important}
+              #faq button{display:table !important;width:100% !important;table-layout:fixed !important;border:0 !important;background:transparent !important;padding:16px 0 !important;text-align:left !important}
+              #faq button span:first-child{display:table-cell !important;width:auto !important;text-align:left !important;vertical-align:middle !important;padding-right:16px !important}
+              #faq button span:last-child{display:table-cell !important;width:28px !important;text-align:right !important;vertical-align:middle !important;color:#b8893d !important;white-space:nowrap !important}
             `,
           }}
         />
