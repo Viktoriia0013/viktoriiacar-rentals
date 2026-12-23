@@ -37,39 +37,46 @@ export function HomePage({ lang }: { lang: Lang }) {
             <a href="#faq" className="hover:text-ink">{t.nav.faq}</a>
             <a href="#contact" className="hover:text-ink">{t.nav.contact}</a>
           </nav>
-          <div className="flex items-center gap-2" style={{ display: "inline-block", width: "auto", marginLeft: "auto" }}>
-            <nav aria-label="Languages" style={{ display: "inline-block", width: "auto" }}>
-              {langs.map((item, index) => (
-                <a
-                  key={item.id}
-                  href={item.path}
-                  hrefLang={item.hreflang}
-                  aria-current={lang === item.id ? "page" : undefined}
-                  style={{
-                    display: "inline-block",
-                    marginRight: index === langs.length - 1 ? 0 : 6,
-                    minWidth: 42,
-                    padding: "8px 12px",
-                    borderRadius: 999,
-                    textAlign: "center",
-                    textDecoration: "none",
-                    fontSize: 12,
-                    fontWeight: 600,
-                    lineHeight: 1,
-                    boxSizing: "border-box",
-                    background: lang === item.id ? "#0e2744" : "#fffdf9",
-                    color: lang === item.id ? "#fffdf9" : "#5c6675",
-                    border: lang === item.id ? "1px solid #0e2744" : "1px solid #e4dccf",
-                  }}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-            <a href="#contact" className="hidden min-h-11 items-center rounded-full bg-gold px-4 text-sm font-medium text-navy sm:inline-flex">
-              {t.book}
-            </a>
-          </div>
+          <table align="right" cellPadding={0} cellSpacing={0} style={{ width: "auto", marginLeft: "auto" }}>
+            <tbody>
+              <tr>
+                <td>
+                  <nav aria-label="Languages">
+                  <table className="lang-table" cellPadding={0} cellSpacing={6}>
+                    <tbody>
+                      <tr>
+                        {langs.map((item) => {
+                          const on = lang === item.id;
+                          return (
+                            <td
+                              key={item.id}
+                              bgColor={on ? "#0e2744" : "#fffdf9"}
+                              style={{ background: on ? "#0e2744" : "#fffdf9", border: on ? "1px solid #0e2744" : "1px solid #e4dccf", borderRadius: 999 }}
+                            >
+                              <a
+                                href={item.path}
+                                hrefLang={item.hreflang}
+                                aria-current={on ? "page" : undefined}
+                                style={{ display: "block", padding: "8px 12px", minWidth: 42, textAlign: "center", textDecoration: "none", fontSize: 12, fontWeight: 600, lineHeight: 1, color: on ? "#fffdf9" : "#5c6675" }}
+                              >
+                                {item.label}
+                              </a>
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    </tbody>
+                  </table>
+                  </nav>
+                </td>
+                <td style={{ paddingLeft: 8 }}>
+                  <a href="#contact" className="hidden min-h-11 items-center rounded-full bg-gold px-4 text-sm font-medium text-navy sm:inline-flex">
+                    {t.book}
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </header>
 
@@ -180,13 +187,19 @@ export function HomePage({ lang }: { lang: Lang }) {
               <div key={item.q}>
                 <button
                   type="button"
-                  className="w-full py-4 text-left"
-                  style={{ display: "block", width: "100%", overflow: "hidden", border: 0, background: "transparent", padding: "16px 0", textAlign: "left" }}
+                  className="w-full text-left"
+                  style={{ display: "block", width: "100%", border: 0, background: "transparent", padding: 0, textAlign: "left" }}
                   onClick={() => setOpen(open === i ? null : i)}
                   aria-expanded={open === i}
                 >
-                  <span style={{ float: "right", marginLeft: 16, color: "#b8893d" }}>{open === i ? "–" : "+"}</span>
-                  <span className="font-medium">{item.q}</span>
+                  <table width="100%" cellPadding={0} cellSpacing={0} style={{ width: "100%", borderCollapse: "collapse" }}>
+                    <tbody>
+                      <tr>
+                        <td align="left" style={{ textAlign: "left", padding: "16px 16px 16px 0", color: "#0e2744", fontWeight: 500 }}>{item.q}</td>
+                        <td align="right" width={32} style={{ width: 32, textAlign: "right", color: "#b8893d", verticalAlign: "middle", whiteSpace: "nowrap" }}>{open === i ? "–" : "+"}</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </button>
                 <p className={open === i ? "pb-4 text-sm leading-relaxed text-muted" : "sr-only"}>{item.a}</p>
               </div>

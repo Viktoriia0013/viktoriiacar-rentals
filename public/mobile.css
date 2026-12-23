@@ -1,0 +1,6 @@
+table.lang-table { width: auto; margin-left: auto; border-collapse: separate; border-spacing: 6px; }
+table.lang-table td { border-radius: 999px; }
+table.lang-table a { display: block; padding: 8px 12px; min-width: 42px; text-align: center; text-decoration: none; font-size: 12px; font-weight: 600; line-height: 1; }
+#faq table { width: 100%; border-collapse: collapse; }
+#faq td:first-child { text-align: left; padding: 16px 16px 16px 0; }
+#faq td:last-child { width: 32px; text-align: right; color: #b8893d; white-space: nowrap; vertical-align: middle; }

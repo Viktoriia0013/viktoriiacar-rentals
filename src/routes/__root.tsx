@@ -13,6 +13,7 @@ export const Route = createRootRoute({
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: "/mobile.css" },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -36,12 +37,10 @@ export const Route = createRootRoute({
               header a{text-decoration:none}
               header nav[aria-label="Sections"]{display:none}
               @media (min-width:768px){header nav[aria-label="Sections"]{display:flex !important;align-items:center;gap:20px}}
-              nav[aria-label="Languages"]{display:inline-block !important;width:auto !important;max-width:max-content !important;padding:0 !important;margin:0 !important;border:0 !important;background:transparent !important;white-space:normal !important}
-              nav[aria-label="Languages"] a{display:inline-block !important;margin:0 6px 0 0 !important;padding:8px 12px !important;border-radius:999px !important;text-decoration:none !important;border:1px solid #e4dccf !important;background:#fffdf9 !important;color:#5c6675 !important;font-size:12px !important;font-weight:600 !important;line-height:1 !important;min-width:42px !important;text-align:center !important;box-sizing:border-box !important}
-              nav[aria-label="Languages"] a:last-child{margin-right:0 !important}
-              nav[aria-label="Languages"] a[aria-current="page"]{background:#0e2744 !important;color:#fffdf9 !important;border-color:#0e2744 !important}
-              #faq button{display:block !important;width:100% !important;overflow:hidden !important;border:0 !important;background:transparent !important;padding:16px 0 !important;text-align:left !important}
-              #faq button span:first-child{float:right !important;margin-left:16px !important;color:#b8893d !important}
+              table.lang-table{width:auto !important;margin-left:auto !important;border-collapse:separate !important;border-spacing:6px !important}
+              table.lang-table a{display:block !important;padding:8px 12px !important;text-align:center !important;text-decoration:none !important;color:inherit}
+              #faq table{width:100% !important;border-collapse:collapse !important}
+              #faq td:last-child{width:32px !important;text-align:right !important;color:#b8893d !important;white-space:nowrap !important}
             `,
           }}
         />
