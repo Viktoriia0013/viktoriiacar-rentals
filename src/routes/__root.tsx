@@ -40,9 +40,8 @@ export const Route = createRootRoute({
               nav[aria-label="Languages"] a{display:inline-block !important;margin:0 6px 0 0 !important;padding:8px 12px !important;border-radius:999px !important;text-decoration:none !important;border:1px solid #e4dccf !important;background:#fffdf9 !important;color:#5c6675 !important;font-size:12px !important;font-weight:600 !important;line-height:1 !important;min-width:42px !important;text-align:center !important;box-sizing:border-box !important}
               nav[aria-label="Languages"] a:last-child{margin-right:0 !important}
               nav[aria-label="Languages"] a[aria-current="page"]{background:#0e2744 !important;color:#fffdf9 !important;border-color:#0e2744 !important}
-              #faq button{display:table !important;width:100% !important;table-layout:fixed !important;border:0 !important;background:transparent !important;padding:16px 0 !important;text-align:left !important}
-              #faq button span:first-child{display:table-cell !important;width:auto !important;text-align:left !important;vertical-align:middle !important;padding-right:16px !important}
-              #faq button span:last-child{display:table-cell !important;width:28px !important;text-align:right !important;vertical-align:middle !important;color:#b8893d !important;white-space:nowrap !important}
+              #faq button{display:block !important;width:100% !important;overflow:hidden !important;border:0 !important;background:transparent !important;padding:16px 0 !important;text-align:left !important}
+              #faq button span:first-child{float:right !important;margin-left:16px !important;color:#b8893d !important}
             `,
           }}
         />

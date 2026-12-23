@@ -181,12 +181,12 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <button
                   type="button"
                   className="w-full py-4 text-left"
-                  style={{ display: "table", width: "100%", tableLayout: "fixed", border: 0, background: "transparent", padding: "16px 0", textAlign: "left" }}
+                  style={{ display: "block", width: "100%", overflow: "hidden", border: 0, background: "transparent", padding: "16px 0", textAlign: "left" }}
                   onClick={() => setOpen(open === i ? null : i)}
                   aria-expanded={open === i}
                 >
-                  <span className="font-medium" style={{ display: "table-cell", textAlign: "left", verticalAlign: "middle", paddingRight: 16 }}>{item.q}</span>
-                  <span style={{ display: "table-cell", width: 28, textAlign: "right", verticalAlign: "middle", color: "#b8893d", whiteSpace: "nowrap" }}>{open === i ? "–" : "+"}</span>
+                  <span style={{ float: "right", marginLeft: 16, color: "#b8893d" }}>{open === i ? "–" : "+"}</span>
+                  <span className="font-medium">{item.q}</span>
                 </button>
                 <p className={open === i ? "pb-4 text-sm leading-relaxed text-muted" : "sr-only"}>{item.a}</p>
               </div>
