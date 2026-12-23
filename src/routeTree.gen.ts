@@ -14,12 +14,16 @@ import { Route as PlRouteImport } from './routes/pl'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as UaRouteImport } from './routes/ua'
 import { Route as EnCarRentalAlicanteAirportRouteImport } from './routes/en_.car-rental-alicante-airport'
+import { Route as EnCarRentalOrihuelaCostaRouteImport } from './routes/en_.car-rental-orihuela-costa'
 import { Route as EnCarRentalTorreviejaRouteImport } from './routes/en_.car-rental-torrevieja'
 import { Route as PlWynajemSamochodowLotniskoAlicanteRouteImport } from './routes/pl_.wynajem-samochodow-lotnisko-alicante'
+import { Route as PlWynajemSamochodowOrihuelaCostaRouteImport } from './routes/pl_.wynajem-samochodow-orihuela-costa'
 import { Route as PlWynajemSamochodowTorreviejaRouteImport } from './routes/pl_.wynajem-samochodow-torrevieja'
 import { Route as RuArendaAvtoAeroportAlikanteRouteImport } from './routes/ru_.arenda-avto-aeroport-alikante'
+import { Route as RuArendaAvtoOrihuelaKostaRouteImport } from './routes/ru_.arenda-avto-orihuela-kosta'
 import { Route as RuArendaAvtoTorreviehaRouteImport } from './routes/ru_.arenda-avto-torrevieha'
 import { Route as UaOrendaAvtoAeroportAlikanteRouteImport } from './routes/ua_.orenda-avto-aeroport-alikante'
+import { Route as UaOrendaAvtoOrihuelaKostaRouteImport } from './routes/ua_.orenda-avto-orihuela-kosta'
 import { Route as UaOrendaAvtoTorreviehaRouteImport } from './routes/ua_.orenda-avto-torrevieha'
 
 const IndexRoute = IndexRouteImport.update({
@@ -48,6 +52,12 @@ const EnCarRentalAlicanteAirportRoute =
     path: '/en/car-rental-alicante-airport',
     getParentRoute: () => rootRouteImport,
   } as any)
+const EnCarRentalOrihuelaCostaRoute =
+  EnCarRentalOrihuelaCostaRouteImport.update({
+    id: '/en_/car-rental-orihuela-costa',
+    path: '/en/car-rental-orihuela-costa',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const EnCarRentalTorreviejaRoute = EnCarRentalTorreviejaRouteImport.update({
   id: '/en_/car-rental-torrevieja',
   path: '/en/car-rental-torrevieja',
@@ -57,6 +67,12 @@ const PlWynajemSamochodowLotniskoAlicanteRoute =
   PlWynajemSamochodowLotniskoAlicanteRouteImport.update({
     id: '/pl_/wynajem-samochodow-lotnisko-alicante',
     path: '/pl/wynajem-samochodow-lotnisko-alicante',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PlWynajemSamochodowOrihuelaCostaRoute =
+  PlWynajemSamochodowOrihuelaCostaRouteImport.update({
+    id: '/pl_/wynajem-samochodow-orihuela-costa',
+    path: '/pl/wynajem-samochodow-orihuela-costa',
     getParentRoute: () => rootRouteImport,
   } as any)
 const PlWynajemSamochodowTorreviejaRoute =
@@ -71,6 +87,12 @@ const RuArendaAvtoAeroportAlikanteRoute =
     path: '/ru/arenda-avto-aeroport-alikante',
     getParentRoute: () => rootRouteImport,
   } as any)
+const RuArendaAvtoOrihuelaKostaRoute =
+  RuArendaAvtoOrihuelaKostaRouteImport.update({
+    id: '/ru_/arenda-avto-orihuela-kosta',
+    path: '/ru/arenda-avto-orihuela-kosta',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const RuArendaAvtoTorreviehaRoute = RuArendaAvtoTorreviehaRouteImport.update({
   id: '/ru_/arenda-avto-torrevieha',
   path: '/ru/arenda-avto-torrevieha',
@@ -80,6 +102,12 @@ const UaOrendaAvtoAeroportAlikanteRoute =
   UaOrendaAvtoAeroportAlikanteRouteImport.update({
     id: '/ua_/orenda-avto-aeroport-alikante',
     path: '/ua/orenda-avto-aeroport-alikante',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const UaOrendaAvtoOrihuelaKostaRoute =
+  UaOrendaAvtoOrihuelaKostaRouteImport.update({
+    id: '/ua_/orenda-avto-orihuela-kosta',
+    path: '/ua/orenda-avto-orihuela-kosta',
     getParentRoute: () => rootRouteImport,
   } as any)
 const UaOrendaAvtoTorreviehaRoute = UaOrendaAvtoTorreviehaRouteImport.update({
@@ -94,12 +122,16 @@ export interface FileRoutesByFullPath {
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
   '/en/car-rental-alicante-airport': typeof EnCarRentalAlicanteAirportRoute
+  '/en/car-rental-orihuela-costa': typeof EnCarRentalOrihuelaCostaRoute
   '/en/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
   '/pl/wynajem-samochodow-lotnisko-alicante': typeof PlWynajemSamochodowLotniskoAlicanteRoute
+  '/pl/wynajem-samochodow-orihuela-costa': typeof PlWynajemSamochodowOrihuelaCostaRoute
   '/pl/wynajem-samochodow-torrevieja': typeof PlWynajemSamochodowTorreviejaRoute
   '/ru/arenda-avto-aeroport-alikante': typeof RuArendaAvtoAeroportAlikanteRoute
+  '/ru/arenda-avto-orihuela-kosta': typeof RuArendaAvtoOrihuelaKostaRoute
   '/ru/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
   '/ua/orenda-avto-aeroport-alikante': typeof UaOrendaAvtoAeroportAlikanteRoute
+  '/ua/orenda-avto-orihuela-kosta': typeof UaOrendaAvtoOrihuelaKostaRoute
   '/ua/orenda-avto-torrevieha': typeof UaOrendaAvtoTorreviehaRoute
 }
 export interface FileRoutesByTo {
@@ -108,12 +140,16 @@ export interface FileRoutesByTo {
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
   '/en/car-rental-alicante-airport': typeof EnCarRentalAlicanteAirportRoute
+  '/en/car-rental-orihuela-costa': typeof EnCarRentalOrihuelaCostaRoute
   '/en/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
   '/pl/wynajem-samochodow-lotnisko-alicante': typeof PlWynajemSamochodowLotniskoAlicanteRoute
+  '/pl/wynajem-samochodow-orihuela-costa': typeof PlWynajemSamochodowOrihuelaCostaRoute
   '/pl/wynajem-samochodow-torrevieja': typeof PlWynajemSamochodowTorreviejaRoute
   '/ru/arenda-avto-aeroport-alikante': typeof RuArendaAvtoAeroportAlikanteRoute
+  '/ru/arenda-avto-orihuela-kosta': typeof RuArendaAvtoOrihuelaKostaRoute
   '/ru/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
   '/ua/orenda-avto-aeroport-alikante': typeof UaOrendaAvtoAeroportAlikanteRoute
+  '/ua/orenda-avto-orihuela-kosta': typeof UaOrendaAvtoOrihuelaKostaRoute
   '/ua/orenda-avto-torrevieha': typeof UaOrendaAvtoTorreviehaRoute
 }
 export interface FileRoutesById {
@@ -123,12 +159,16 @@ export interface FileRoutesById {
   '/ru': typeof RuRoute
   '/ua': typeof UaRoute
   '/en_/car-rental-alicante-airport': typeof EnCarRentalAlicanteAirportRoute
+  '/en_/car-rental-orihuela-costa': typeof EnCarRentalOrihuelaCostaRoute
   '/en_/car-rental-torrevieja': typeof EnCarRentalTorreviejaRoute
   '/pl_/wynajem-samochodow-lotnisko-alicante': typeof PlWynajemSamochodowLotniskoAlicanteRoute
+  '/pl_/wynajem-samochodow-orihuela-costa': typeof PlWynajemSamochodowOrihuelaCostaRoute
   '/pl_/wynajem-samochodow-torrevieja': typeof PlWynajemSamochodowTorreviejaRoute
   '/ru_/arenda-avto-aeroport-alikante': typeof RuArendaAvtoAeroportAlikanteRoute
+  '/ru_/arenda-avto-orihuela-kosta': typeof RuArendaAvtoOrihuelaKostaRoute
   '/ru_/arenda-avto-torrevieha': typeof RuArendaAvtoTorreviehaRoute
   '/ua_/orenda-avto-aeroport-alikante': typeof UaOrendaAvtoAeroportAlikanteRoute
+  '/ua_/orenda-avto-orihuela-kosta': typeof UaOrendaAvtoOrihuelaKostaRoute
   '/ua_/orenda-avto-torrevieha': typeof UaOrendaAvtoTorreviehaRoute
 }
 export interface FileRouteTypes {
@@ -139,12 +179,16 @@ export interface FileRouteTypes {
     | '/ru'
     | '/ua'
     | '/en/car-rental-alicante-airport'
+    | '/en/car-rental-orihuela-costa'
     | '/en/car-rental-torrevieja'
     | '/pl/wynajem-samochodow-lotnisko-alicante'
+    | '/pl/wynajem-samochodow-orihuela-costa'
     | '/pl/wynajem-samochodow-torrevieja'
     | '/ru/arenda-avto-aeroport-alikante'
+    | '/ru/arenda-avto-orihuela-kosta'
     | '/ru/arenda-avto-torrevieha'
     | '/ua/orenda-avto-aeroport-alikante'
+    | '/ua/orenda-avto-orihuela-kosta'
     | '/ua/orenda-avto-torrevieha'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -153,12 +197,16 @@ export interface FileRouteTypes {
     | '/ru'
     | '/ua'
     | '/en/car-rental-alicante-airport'
+    | '/en/car-rental-orihuela-costa'
     | '/en/car-rental-torrevieja'
     | '/pl/wynajem-samochodow-lotnisko-alicante'
+    | '/pl/wynajem-samochodow-orihuela-costa'
     | '/pl/wynajem-samochodow-torrevieja'
     | '/ru/arenda-avto-aeroport-alikante'
+    | '/ru/arenda-avto-orihuela-kosta'
     | '/ru/arenda-avto-torrevieha'
     | '/ua/orenda-avto-aeroport-alikante'
+    | '/ua/orenda-avto-orihuela-kosta'
     | '/ua/orenda-avto-torrevieha'
   id:
     | '__root__'
@@ -167,12 +215,16 @@ export interface FileRouteTypes {
     | '/ru'
     | '/ua'
     | '/en_/car-rental-alicante-airport'
+    | '/en_/car-rental-orihuela-costa'
     | '/en_/car-rental-torrevieja'
     | '/pl_/wynajem-samochodow-lotnisko-alicante'
+    | '/pl_/wynajem-samochodow-orihuela-costa'
     | '/pl_/wynajem-samochodow-torrevieja'
     | '/ru_/arenda-avto-aeroport-alikante'
+    | '/ru_/arenda-avto-orihuela-kosta'
     | '/ru_/arenda-avto-torrevieha'
     | '/ua_/orenda-avto-aeroport-alikante'
+    | '/ua_/orenda-avto-orihuela-kosta'
     | '/ua_/orenda-avto-torrevieha'
   fileRoutesById: FileRoutesById
 }
@@ -182,12 +234,16 @@ export interface RootRouteChildren {
   RuRoute: typeof RuRoute
   UaRoute: typeof UaRoute
   EnCarRentalAlicanteAirportRoute: typeof EnCarRentalAlicanteAirportRoute
+  EnCarRentalOrihuelaCostaRoute: typeof EnCarRentalOrihuelaCostaRoute
   EnCarRentalTorreviejaRoute: typeof EnCarRentalTorreviejaRoute
   PlWynajemSamochodowLotniskoAlicanteRoute: typeof PlWynajemSamochodowLotniskoAlicanteRoute
+  PlWynajemSamochodowOrihuelaCostaRoute: typeof PlWynajemSamochodowOrihuelaCostaRoute
   PlWynajemSamochodowTorreviejaRoute: typeof PlWynajemSamochodowTorreviejaRoute
   RuArendaAvtoAeroportAlikanteRoute: typeof RuArendaAvtoAeroportAlikanteRoute
+  RuArendaAvtoOrihuelaKostaRoute: typeof RuArendaAvtoOrihuelaKostaRoute
   RuArendaAvtoTorreviehaRoute: typeof RuArendaAvtoTorreviehaRoute
   UaOrendaAvtoAeroportAlikanteRoute: typeof UaOrendaAvtoAeroportAlikanteRoute
+  UaOrendaAvtoOrihuelaKostaRoute: typeof UaOrendaAvtoOrihuelaKostaRoute
   UaOrendaAvtoTorreviehaRoute: typeof UaOrendaAvtoTorreviehaRoute
 }
 
@@ -228,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnCarRentalAlicanteAirportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en_/car-rental-orihuela-costa': {
+      id: '/en_/car-rental-orihuela-costa'
+      path: '/en/car-rental-orihuela-costa'
+      fullPath: '/en/car-rental-orihuela-costa'
+      preLoaderRoute: typeof EnCarRentalOrihuelaCostaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en_/car-rental-torrevieja': {
       id: '/en_/car-rental-torrevieja'
       path: '/en/car-rental-torrevieja'
@@ -240,6 +303,13 @@ declare module '@tanstack/react-router' {
       path: '/pl/wynajem-samochodow-lotnisko-alicante'
       fullPath: '/pl/wynajem-samochodow-lotnisko-alicante'
       preLoaderRoute: typeof PlWynajemSamochodowLotniskoAlicanteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl_/wynajem-samochodow-orihuela-costa': {
+      id: '/pl_/wynajem-samochodow-orihuela-costa'
+      path: '/pl/wynajem-samochodow-orihuela-costa'
+      fullPath: '/pl/wynajem-samochodow-orihuela-costa'
+      preLoaderRoute: typeof PlWynajemSamochodowOrihuelaCostaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pl_/wynajem-samochodow-torrevieja': {
@@ -256,6 +326,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RuArendaAvtoAeroportAlikanteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ru_/arenda-avto-orihuela-kosta': {
+      id: '/ru_/arenda-avto-orihuela-kosta'
+      path: '/ru/arenda-avto-orihuela-kosta'
+      fullPath: '/ru/arenda-avto-orihuela-kosta'
+      preLoaderRoute: typeof RuArendaAvtoOrihuelaKostaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ru_/arenda-avto-torrevieha': {
       id: '/ru_/arenda-avto-torrevieha'
       path: '/ru/arenda-avto-torrevieha'
@@ -268,6 +345,13 @@ declare module '@tanstack/react-router' {
       path: '/ua/orenda-avto-aeroport-alikante'
       fullPath: '/ua/orenda-avto-aeroport-alikante'
       preLoaderRoute: typeof UaOrendaAvtoAeroportAlikanteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ua_/orenda-avto-orihuela-kosta': {
+      id: '/ua_/orenda-avto-orihuela-kosta'
+      path: '/ua/orenda-avto-orihuela-kosta'
+      fullPath: '/ua/orenda-avto-orihuela-kosta'
+      preLoaderRoute: typeof UaOrendaAvtoOrihuelaKostaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ua_/orenda-avto-torrevieha': {
@@ -286,13 +370,17 @@ const rootRouteChildren: RootRouteChildren = {
   RuRoute: RuRoute,
   UaRoute: UaRoute,
   EnCarRentalAlicanteAirportRoute: EnCarRentalAlicanteAirportRoute,
+  EnCarRentalOrihuelaCostaRoute: EnCarRentalOrihuelaCostaRoute,
   EnCarRentalTorreviejaRoute: EnCarRentalTorreviejaRoute,
   PlWynajemSamochodowLotniskoAlicanteRoute:
     PlWynajemSamochodowLotniskoAlicanteRoute,
+  PlWynajemSamochodowOrihuelaCostaRoute: PlWynajemSamochodowOrihuelaCostaRoute,
   PlWynajemSamochodowTorreviejaRoute: PlWynajemSamochodowTorreviejaRoute,
   RuArendaAvtoAeroportAlikanteRoute: RuArendaAvtoAeroportAlikanteRoute,
+  RuArendaAvtoOrihuelaKostaRoute: RuArendaAvtoOrihuelaKostaRoute,
   RuArendaAvtoTorreviehaRoute: RuArendaAvtoTorreviehaRoute,
   UaOrendaAvtoAeroportAlikanteRoute: UaOrendaAvtoAeroportAlikanteRoute,
+  UaOrendaAvtoOrihuelaKostaRoute: UaOrendaAvtoOrihuelaKostaRoute,
   UaOrendaAvtoTorreviehaRoute: UaOrendaAvtoTorreviehaRoute,
 }
 export const routeTree = rootRouteImport

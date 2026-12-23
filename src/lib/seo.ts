@@ -1,6 +1,7 @@
 import { copy, EMAIL, fleet, langs, MAPS, WA, type Lang } from "@/lib/copy";
 import { cityCopy, cityLangs, cityPaths } from "@/lib/torrevieja";
 import { airportCopy, airportLangs, airportPaths } from "@/lib/airport";
+import { orihuelaCopy, orihuelaLangs, orihuelaPaths } from "@/lib/orihuela";
 
 export const SITE = "https://viktoriiacar.rentals";
 
@@ -202,6 +203,63 @@ export function airportStructuredData(lang: Lang) {
         },
         areaServed: ["Alicante Airport", "Torrevieja", "Orihuela Costa", "Guardamar", "La Mata", "Elche", "Alicante"],
         inLanguage: airportLangs.find((item) => item.id === lang)!.hreflang,
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: t.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+}
+
+export function orihuelaHead(lang: Lang) {
+  const t = orihuelaCopy[lang];
+  const url = `${SITE}${orihuelaPaths[lang]}`;
+  return {
+    meta: [
+      { title: t.title },
+      { name: "description", content: t.description },
+      { name: "robots", content: "index,follow" },
+    ],
+    links: [
+      { rel: "canonical", href: url },
+      ...orihuelaLangs.map((item) => ({
+        rel: "alternate",
+        hrefLang: item.hreflang,
+        href: `${SITE}${orihuelaPaths[item.id]}`,
+      })),
+      { rel: "alternate", hrefLang: "x-default", href: `${SITE}${orihuelaPaths.en}` },
+    ],
+  };
+}
+
+export function orihuelaStructuredData(lang: Lang) {
+  const t = orihuelaCopy[lang];
+  const url = `${SITE}${orihuelaPaths[lang]}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AutoRental",
+        name: "Viktoriia Rental Car Spain",
+        url,
+        image: `${SITE}/cars/yaris-cross.png`,
+        telephone: "+34603984653",
+        email: EMAIL,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Calle de Pedro Lorca 114",
+          addressLocality: "Torrevieja",
+          postalCode: "03182",
+          addressRegion: "Alicante",
+          addressCountry: "ES",
+        },
+        areaServed: ["Orihuela Costa", "La Zenia", "Playa Flamenca", "Cabo Roig", "Punta Prima", "Villamartín", "Alicante Airport"],
+        inLanguage: orihuelaLangs.find((item) => item.id === lang)!.hreflang,
       },
       {
         "@type": "FAQPage",

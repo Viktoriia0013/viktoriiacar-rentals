@@ -3,6 +3,7 @@ import { fleet, type Lang } from "@/lib/copy";
 import { cityStructuredData } from "@/lib/seo";
 import { cityCopy, cityLangs, cityPaths, homePaths } from "@/lib/torrevieja";
 import { airportCopy, airportPaths } from "@/lib/airport";
+import { orihuelaCopy, orihuelaPaths } from "@/lib/orihuela";
 
 const WA_LINK = "https://wa.me/34603984653";
 const PHONE = "+34 603 984 653";
@@ -83,8 +84,9 @@ export function CityPage({ lang }: { lang: Lang }) {
             <a href="tel:+34603984653" className="inline-flex min-h-12 items-center rounded-full border border-navy px-5 text-navy">{PHONE}</a>
             <p className="text-sm text-muted">{t.availability}</p>
           </div>
-          <p className="mt-4">
+          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
             <a href={airportPaths[lang]} className="text-sm font-medium text-sea">{airportCopy[lang].h1}</a>
+            <a href={orihuelaPaths[lang]} className="text-sm font-medium text-sea">{orihuelaCopy[lang].h1}</a>
           </p>
         </section>
 
@@ -151,6 +153,8 @@ export function CityPage({ lang }: { lang: Lang }) {
           <a href={homePaths[lang]}>{t.home}</a>
           {" · "}
           <a href={airportPaths[lang]}>{airportCopy[lang].h1}</a>
+          {" · "}
+          <a href={orihuelaPaths[lang]}>{orihuelaCopy[lang].h1}</a>
         </p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <a href="https://www.instagram.com/viktoriiarental" rel="noopener noreferrer">Instagram</a>
