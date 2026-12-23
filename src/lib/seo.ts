@@ -1,0 +1,100 @@
+import { copy, EMAIL, fleet, langs, MAPS, WA, type Lang } from "@/lib/copy";
+
+export const SITE = "https://viktoriiacar.rentals";
+
+export function pageHead(lang: Lang) {
+  const t = copy[lang];
+  const path = langs.find((item) => item.id === lang)!.path;
+  const url = `${SITE}${path === "/" ? "/" : path}`;
+  return {
+    meta: [
+      { title: t.seoTitle },
+      { name: "description", content: t.seoDescription },
+      { name: "robots", content: "index,follow" },
+    ],
+    links: [
+      { rel: "canonical", href: url },
+      ...langs.map((item) => ({
+        rel: "alternate",
+        hrefLang: item.hreflang,
+        href: `${SITE}${item.path === "/" ? "/" : item.path}`,
+      })),
+      { rel: "alternate", hrefLang: "x-default", href: `${SITE}/` },
+    ],
+  };
+}
+
+export function structuredData(lang: Lang) {
+  const t = copy[lang];
+  const path = langs.find((item) => item.id === lang)!.path;
+  const url = `${SITE}${path === "/" ? "/" : path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AutoRental",
+        name: "Viktoriia Rental Car Spain",
+        url,
+        image: `${SITE}/cars/yaris-cross.png`,
+        telephone: `+${WA}`,
+        email: EMAIL,
+        priceRange: "€€",
+        currenciesAccepted: "EUR",
+        paymentAccepted: "Cash, Credit Card, Debit Card",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Calle de Pedro Lorca 114",
+          addressLocality: "Torrevieja",
+          postalCode: "03182",
+          addressRegion: "Alicante",
+          addressCountry: "ES",
+        },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          opens: "00:00",
+          closes: "23:59",
+        },
+        areaServed: ["Torrevieja", "Costa Blanca", "Alicante Airport"],
+        sameAs: [MAPS],
+        inLanguage: langs.find((item) => item.id === lang)!.hreflang,
+      },
+      {
+        "@type": "ItemList",
+        name: t.fleetTitle,
+        itemListElement: fleet.map((car, index) => {
+          const [low, high] = car.price.split("–").map((part) => Number(part));
+          return {
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "Car",
+              name: car.name,
+              image: `${SITE}${car.img}`,
+              brand: car.name.split(" ")[0],
+              offers: car.price
+                ? {
+                    "@type": "Offer",
+                    priceCurrency: "EUR",
+                    lowPrice: low,
+                    highPrice: Number.isFinite(high) ? high : low,
+                    unitText: "DAY",
+                    availability: "https://schema.org/InStock",
+                    url,
+                  }
+                : undefined,
+            },
+          };
+        }),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: t.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+}
