@@ -162,7 +162,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <div key={item.q}>
                 <button type="button" className="flex w-full items-center justify-between gap-4 py-4 text-left" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
                   <span className="font-medium">{item.q}</span>
-                  <span className="text-gold">{open === i ? "–" : "+"}</span>
+                  <span className="ml-auto shrink-0 text-gold">{open === i ? "–" : "+"}</span>
                 </button>
                 <p className={open === i ? "pb-4 text-sm leading-relaxed text-muted" : "sr-only"}>{item.a}</p>
               </div>

@@ -29,6 +29,21 @@ export const Route = createRootRoute({
     return (
     <html lang={lang} suppressHydrationWarning>
       <head>
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              header > div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+              header a{text-decoration:none}
+              header nav[aria-label="Sections"]{display:none}
+              @media (min-width:768px){header nav[aria-label="Sections"]{display:flex;align-items:center;gap:20px}}
+              nav[aria-label="Languages"]{display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;flex:none}
+              nav[aria-label="Languages"] a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 10px;border-radius:999px;text-decoration:none}
+              nav[aria-label="Languages"] a[aria-current="page"]{background:#0e2744;color:#fffdf9}
+              #faq button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:transparent;border:0;padding:16px 0}
+              #faq button span:last-child{margin-left:auto;flex:none}
+            `,
+          }}
+        />
         <HeadContent />
       </head>
       <body>
