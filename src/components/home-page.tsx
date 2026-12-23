@@ -20,7 +20,10 @@ export function HomePage({ lang }: { lang: Lang }) {
     <div className="min-h-screen bg-sand text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(lang)) }} />
       <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <div
+          className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3"
+          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}
+        >
           <a href="#top" className="flex items-center gap-3">
             <img src="/cars/logo.jpg" alt="Viktoriia Rentals" className="h-11 w-11 rounded-full object-cover" />
             <span className="leading-tight">
@@ -36,13 +39,31 @@ export function HomePage({ lang }: { lang: Lang }) {
             <a href="#contact" className="hover:text-ink">{t.nav.contact}</a>
           </nav>
           <div className="flex items-center gap-2">
-            <nav aria-label="Languages" className="flex rounded-full border border-line bg-sand p-1">
+            <nav
+              aria-label="Languages"
+              className="flex rounded-full border border-line bg-sand p-1"
+              style={{ display: "flex", alignItems: "center", gap: 2, padding: 4, borderRadius: 999, border: "1px solid #e4dccf", background: "#f4efe6", flex: "none" }}
+            >
               {langs.map((item) => (
                 <Link
                   key={item.id}
                   to={item.path}
                   hrefLang={item.hreflang}
                   className={`inline-flex min-h-9 items-center rounded-full px-2.5 text-xs font-medium ${lang === item.id ? "bg-navy text-paper" : "text-muted"}`}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    minWidth: 36,
+                    minHeight: 36,
+                    padding: "0 10px",
+                    borderRadius: 999,
+                    textDecoration: "none",
+                    fontSize: 12,
+                    fontWeight: 600,
+                    background: lang === item.id ? "#0e2744" : "transparent",
+                    color: lang === item.id ? "#fffdf9" : "#5c6675",
+                  }}
                 >
                   {item.label}
                 </Link>
@@ -160,9 +181,15 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="mt-6 divide-y divide-line border-y border-line">
             {t.faqs.map((item, i) => (
               <div key={item.q}>
-                <button type="button" className="flex w-full items-center justify-between gap-4 py-4 text-left" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
+                <button
+                  type="button"
+                  className="flex w-full items-center justify-between gap-4 py-4 text-left"
+                  style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "space-between", gap: 16, textAlign: "left", background: "transparent", border: 0, padding: "16px 0" }}
+                  onClick={() => setOpen(open === i ? null : i)}
+                  aria-expanded={open === i}
+                >
                   <span className="font-medium">{item.q}</span>
-                  <span className="ml-auto shrink-0 text-gold">{open === i ? "–" : "+"}</span>
+                  <span className="ml-auto shrink-0 text-gold" style={{ marginLeft: "auto", color: "#b8893d", flex: "none" }}>{open === i ? "–" : "+"}</span>
                 </button>
                 <p className={open === i ? "pb-4 text-sm leading-relaxed text-muted" : "sr-only"}>{item.a}</p>
               </div>
