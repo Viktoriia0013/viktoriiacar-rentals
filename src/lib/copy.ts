@@ -50,6 +50,7 @@ type Copy = {
   waPrefill: string;
   seoTitle: string;
   seoDescription: string;
+  heroQuery?: string;
 };
 
 const sharedAddress = "C. de Pedro Lorca, 114, 03182 Torrevieja";
@@ -60,6 +61,7 @@ export const copy: Record<Lang, Copy> = {
     book: "Book on WhatsApp",
     heroEyebrow: "Torrevieja · Costa Blanca · Airport",
     heroTitle: "Rent. Relax. Drive the coast.",
+    heroQuery: "Car rental in Torrevieja and Costa Blanca",
     heroLead: "Honest car hire with new cars, a price you can trust, and delivery anywhere on the Costa Blanca.",
     pills: ["New cars", "Free child seat", "No card blocks", "Support 24/7"],
     whyTitle: "Why guests stay with us",
@@ -93,7 +95,7 @@ export const copy: Record<Lang, Copy> = {
       { q: "What documents do I need?", a: "Send a photo of your ID card, passport and driving licence, plus your email and the address where you are staying. We prepare the rental contract and send it to you." },
       { q: "What is the minimum rental?", a: "Three days." },
       { q: "Is insurance included?", a: "Yes. Wheels, tyres and the interior are not covered." },
-      { q: "Is there a mileage limit?", a: "Yes. We confirm the limit when you book." },
+      { q: "Is there a mileage limit?", a: "No. There is no mileage limit." },
       { q: "How does the deposit work?", a: "Deposit €250 for first-time clients only. Returning trusted clients rent without a deposit." },
       { q: "Can I add a second driver?", a: "Yes, you are welcome to." },
       { q: "Can I rent for a month?", a: "Yes. A month, two months or a year is no problem." },
@@ -192,6 +194,7 @@ export const copy: Record<Lang, Copy> = {
     book: "Написати в WhatsApp",
     heroEyebrow: "Торрев'єха · Коста-Бланка · Аеропорт",
     heroTitle: "Орендуй. Відпочинь. Їдь до моря.",
+    heroQuery: "Оренда авто в Торрев'єсі та на Коста-Бланці",
     heroLead: "Чесна оренда: нові авто, зрозуміла ціна і доставка в будь-яку точку Коста-Бланки.",
     pills: ["Нові авто", "Дитяче крісло безкоштовно", "Без блокувань", "На зв'язку 24/7"],
     whyTitle: "Чому повертаються",
@@ -225,7 +228,7 @@ export const copy: Record<Lang, Copy> = {
       { q: "Які документи потрібні?", a: "Для договору надішліть фото ID-картки, паспорта і водійського посвідчення, електронну пошту та адресу проживання. Ми підготуємо договір і надішлемо його вам." },
       { q: "Який мінімальний термін?", a: "3 дні." },
       { q: "Страховка включена?", a: "Так. Диски, шини та салон до неї не входять." },
-      { q: "Є обмеження пробігу?", a: "Так. Точний ліміт повідомляємо під час бронювання." },
+      { q: "Є обмеження пробігу?", a: "Ні. Обмежень пробігу немає." },
       { q: "Який розмір застави?", a: "Застава 250 € лише для нових клієнтів. Постійні клієнти, з якими склалися довірливі стосунки, орендують без застави." },
       { q: "Можна додати другого водія?", a: "Так, завжди можна." },
       { q: "Можна орендувати на місяць?", a: "Так. На місяць, на два місяці або на рік — без проблем." },
@@ -258,6 +261,7 @@ export const copy: Record<Lang, Copy> = {
     book: "Napisz na WhatsApp",
     heroEyebrow: "Torrevieja · Costa Blanca · Lotnisko",
     heroTitle: "Wypożycz. Odpocznij. Jedź nad morze.",
+    heroQuery: "Wynajem aut w Torrevieja i na Costa Blanca",
     heroLead: "Uczciwy wynajem: nowe auta, jasna cena i dostawa w dowolne miejsce na Costa Blanca.",
     pills: ["Nowe auta", "Fotelik gratis", "Bez blokad karty", "Kontakt 24/7"],
     whyTitle: "Dlaczego wracają",

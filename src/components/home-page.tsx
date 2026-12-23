@@ -88,7 +88,10 @@ export function HomePage({ lang }: { lang: Lang }) {
         <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-2 md:py-16">
           <div>
             <p className="text-xs uppercase tracking-[0.22em] text-gold-deep">{t.heroEyebrow}</p>
-            <h1 className="mt-3 font-display text-5xl leading-[1.05] text-navy md:text-6xl">{t.heroTitle}</h1>
+            <h1 className="mt-3 font-display text-5xl leading-[1.05] text-navy md:text-6xl">
+              <span className="block">{t.heroTitle}</span>
+              {t.heroQuery ? <span className="mt-3 block max-w-xl font-sans text-lg font-medium leading-snug tracking-normal md:text-xl">{t.heroQuery}</span> : null}
+            </h1>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">{t.heroLead}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {t.pills.map((pill) => (
@@ -101,7 +104,17 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="overflow-hidden rounded-[1.6rem] shadow-[0_20px_50px_rgba(14,39,68,0.18)]">
-            <img src="/cars/logo.jpg" alt="Viktoriia Rentals Car Spain at the airport" className="aspect-square w-full bg-sand object-contain md:aspect-[4/3]" />
+            <img
+              src="/cars/web/hero-512.webp"
+              srcSet="/cars/web/hero-320.webp 320w, /cars/web/hero-512.webp 512w"
+              sizes="(min-width: 768px) 560px, 92vw"
+              alt="Viktoriia Rentals Car Spain at the airport"
+              width={512}
+              height={512}
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-square w-full bg-sand object-contain md:aspect-[4/3]"
+            />
           </div>
         </section>
 
@@ -134,7 +147,17 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {fleet.map((carItem) => (
               <article key={carItem.id} className="overflow-hidden rounded-[1.25rem] border border-line bg-paper">
-                <img src={carItem.img} alt={`${carItem.name} rental Torrevieja`} className="aspect-[4/3] w-full bg-sand object-contain" />
+                <img
+                  src={`/cars/web/${carItem.id}-1100.webp`}
+                  srcSet={`/cars/web/${carItem.id}-720.webp 720w, /cars/web/${carItem.id}-1100.webp 1100w`}
+                  sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 92vw"
+                  alt={`${carItem.name} rental Torrevieja`}
+                  width={1100}
+                  height={825}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full bg-sand object-contain"
+                />
                 <div className="p-4">
                   <p className="text-xs uppercase tracking-[0.16em] text-gold-deep">{carItem.tag[lang]}</p>
                   <h3 className="mt-1 font-display text-xl">{carItem.name}</h3>

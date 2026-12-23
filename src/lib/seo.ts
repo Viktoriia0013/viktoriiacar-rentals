@@ -19,11 +19,21 @@ export function pageHead(lang: Lang) {
   const t = copy[lang];
   const path = langs.find((item) => item.id === lang)!.path;
   const url = `${SITE}${path === "/" ? "/" : path}`;
+  const locale = lang === "ru" ? "ru_RU" : lang === "ua" ? "uk_UA" : lang === "pl" ? "pl_PL" : "en_GB";
   return {
     meta: [
       { title: t.seoTitle },
       { name: "description", content: t.seoDescription },
       { name: "robots", content: "index,follow" },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: locale },
+      { property: "og:site_name", content: "Viktoriia Rentals" },
+      { property: "og:title", content: t.seoTitle },
+      { property: "og:description", content: t.seoDescription },
+      { property: "og:url", content: url },
+      { property: "og:image", content: `${SITE}/og.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
     ],
     links: [
       { rel: "canonical", href: url },
@@ -69,7 +79,11 @@ export function structuredData(lang: Lang) {
           closes: "23:59",
         },
         areaServed: ["Torrevieja", "Costa Blanca", "Alicante Airport"],
-        sameAs: [MAPS],
+        sameAs: [
+          MAPS,
+          "https://www.instagram.com/viktoriiarental",
+          "https://www.facebook.com/profile.php?id=61597731998103",
+        ],
         inLanguage: langs.find((item) => item.id === lang)!.hreflang,
       },
       {
