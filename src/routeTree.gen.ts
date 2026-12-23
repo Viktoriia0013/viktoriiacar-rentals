@@ -50,6 +50,8 @@ import { Route as EnBlogAlicanteAirportToTorreviejaRouteImport } from './routes/
 import { Route as EnBlogCarRentalCostaBlancaFreeChildSeatRouteImport } from './routes/en_.blog_.car-rental-costa-blanca-free-child-seat'
 import { Route as EnBlogCarRentalCostaBlancaNoCreditCardRouteImport } from './routes/en_.blog_.car-rental-costa-blanca-no-credit-card'
 import { Route as EnBlogLongTermCarRentalCostaBlancaRouteImport } from './routes/en_.blog_.long-term-car-rental-costa-blanca'
+import { Route as EnBlogParkingInTorreviejaRouteImport } from './routes/en_.blog_.parking-in-torrevieja'
+import { Route as PlBlogParkowanieWTorreviejaRouteImport } from './routes/pl_.blog_.parkowanie-w-torrevieja'
 import { Route as PlBlogWynajemAuta7OsobowegoCostaBlancaRouteImport } from './routes/pl_.blog_.wynajem-auta-7-osobowego-costa-blanca'
 import { Route as PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRouteImport } from './routes/pl_.blog_.wynajem-auta-costa-blanca-bez-karty-kredytowej'
 import { Route as PlBlogWynajemAutaNaDlugiTerminCostaBlancaRouteImport } from './routes/pl_.blog_.wynajem-auta-na-dlugi-termin-costa-blanca'
@@ -60,10 +62,12 @@ import { Route as RuBlogArendaAvtoKostaBlankaBezBlokirovkiKartyRouteImport } fro
 import { Route as RuBlogArendaAvtoSDetskimKreslomKostaBlankaRouteImport } from './routes/ru_.blog_.arenda-avto-s-detskim-kreslom-kosta-blanka'
 import { Route as RuBlogDolgosrochnayaArendaAvtoKostaBlankaRouteImport } from './routes/ru_.blog_.dolgosrochnaya-arenda-avto-kosta-blanka'
 import { Route as RuBlogIzAeroportaAlikanteVTorreviehuRouteImport } from './routes/ru_.blog_.iz-aeroporta-alikante-v-torreviehu'
+import { Route as RuBlogParkovkaVTorrevieheRouteImport } from './routes/ru_.blog_.parkovka-v-torreviehe'
 import { Route as UaBlogDovgostrokovaOrendaAvtoKostaBlankaRouteImport } from './routes/ua_.blog_.dovgostrokova-orenda-avto-kosta-blanka'
 import { Route as UaBlogOrenda7MisnogoAvtoKostaBlankaRouteImport } from './routes/ua_.blog_.orenda-7-misnogo-avto-kosta-blanka'
 import { Route as UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRouteImport } from './routes/ua_.blog_.orenda-avto-kosta-blanka-bez-blokuvannya-kartky'
 import { Route as UaBlogOrendaAvtoZDytyachymKrislomKostaBlankaRouteImport } from './routes/ua_.blog_.orenda-avto-z-dytyachym-krislom-kosta-blanka'
+import { Route as UaBlogParkuvannyaVTorreviesiRouteImport } from './routes/ua_.blog_.parkuvannya-v-torreviesi'
 import { Route as UaBlogZAeroportuAlikanteVTorreviesuRouteImport } from './routes/ua_.blog_.z-aeroportu-alikante-v-torreviesu'
 
 const IndexRoute = IndexRouteImport.update({
@@ -289,6 +293,18 @@ const EnBlogLongTermCarRentalCostaBlancaRoute =
     path: '/en/blog/long-term-car-rental-costa-blanca',
     getParentRoute: () => rootRouteImport,
   } as any)
+const EnBlogParkingInTorreviejaRoute =
+  EnBlogParkingInTorreviejaRouteImport.update({
+    id: '/en_/blog_/parking-in-torrevieja',
+    path: '/en/blog/parking-in-torrevieja',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PlBlogParkowanieWTorreviejaRoute =
+  PlBlogParkowanieWTorreviejaRouteImport.update({
+    id: '/pl_/blog_/parkowanie-w-torrevieja',
+    path: '/pl/blog/parkowanie-w-torrevieja',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PlBlogWynajemAuta7OsobowegoCostaBlancaRoute =
   PlBlogWynajemAuta7OsobowegoCostaBlancaRouteImport.update({
     id: '/pl_/blog_/wynajem-auta-7-osobowego-costa-blanca',
@@ -349,6 +365,12 @@ const RuBlogIzAeroportaAlikanteVTorreviehuRoute =
     path: '/ru/blog/iz-aeroporta-alikante-v-torreviehu',
     getParentRoute: () => rootRouteImport,
   } as any)
+const RuBlogParkovkaVTorrevieheRoute =
+  RuBlogParkovkaVTorrevieheRouteImport.update({
+    id: '/ru_/blog_/parkovka-v-torreviehe',
+    path: '/ru/blog/parkovka-v-torreviehe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const UaBlogDovgostrokovaOrendaAvtoKostaBlankaRoute =
   UaBlogDovgostrokovaOrendaAvtoKostaBlankaRouteImport.update({
     id: '/ua_/blog_/dovgostrokova-orenda-avto-kosta-blanka',
@@ -371,6 +393,12 @@ const UaBlogOrendaAvtoZDytyachymKrislomKostaBlankaRoute =
   UaBlogOrendaAvtoZDytyachymKrislomKostaBlankaRouteImport.update({
     id: '/ua_/blog_/orenda-avto-z-dytyachym-krislom-kosta-blanka',
     path: '/ua/blog/orenda-avto-z-dytyachym-krislom-kosta-blanka',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const UaBlogParkuvannyaVTorreviesiRoute =
+  UaBlogParkuvannyaVTorreviesiRouteImport.update({
+    id: '/ua_/blog_/parkuvannya-v-torreviesi',
+    path: '/ua/blog/parkuvannya-v-torreviesi',
     getParentRoute: () => rootRouteImport,
   } as any)
 const UaBlogZAeroportuAlikanteVTorreviesuRoute =
@@ -422,6 +450,8 @@ export interface FileRoutesByFullPath {
   '/en/blog/car-rental-costa-blanca-free-child-seat': typeof EnBlogCarRentalCostaBlancaFreeChildSeatRoute
   '/en/blog/car-rental-costa-blanca-no-credit-card': typeof EnBlogCarRentalCostaBlancaNoCreditCardRoute
   '/en/blog/long-term-car-rental-costa-blanca': typeof EnBlogLongTermCarRentalCostaBlancaRoute
+  '/en/blog/parking-in-torrevieja': typeof EnBlogParkingInTorreviejaRoute
+  '/pl/blog/parkowanie-w-torrevieja': typeof PlBlogParkowanieWTorreviejaRoute
   '/pl/blog/wynajem-auta-7-osobowego-costa-blanca': typeof PlBlogWynajemAuta7OsobowegoCostaBlancaRoute
   '/pl/blog/wynajem-auta-costa-blanca-bez-karty-kredytowej': typeof PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute
   '/pl/blog/wynajem-auta-na-dlugi-termin-costa-blanca': typeof PlBlogWynajemAutaNaDlugiTerminCostaBlancaRoute
@@ -432,10 +462,12 @@ export interface FileRoutesByFullPath {
   '/ru/blog/arenda-avto-s-detskim-kreslom-kosta-blanka': typeof RuBlogArendaAvtoSDetskimKreslomKostaBlankaRoute
   '/ru/blog/dolgosrochnaya-arenda-avto-kosta-blanka': typeof RuBlogDolgosrochnayaArendaAvtoKostaBlankaRoute
   '/ru/blog/iz-aeroporta-alikante-v-torreviehu': typeof RuBlogIzAeroportaAlikanteVTorreviehuRoute
+  '/ru/blog/parkovka-v-torreviehe': typeof RuBlogParkovkaVTorrevieheRoute
   '/ua/blog/dovgostrokova-orenda-avto-kosta-blanka': typeof UaBlogDovgostrokovaOrendaAvtoKostaBlankaRoute
   '/ua/blog/orenda-7-misnogo-avto-kosta-blanka': typeof UaBlogOrenda7MisnogoAvtoKostaBlankaRoute
   '/ua/blog/orenda-avto-kosta-blanka-bez-blokuvannya-kartky': typeof UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute
   '/ua/blog/orenda-avto-z-dytyachym-krislom-kosta-blanka': typeof UaBlogOrendaAvtoZDytyachymKrislomKostaBlankaRoute
+  '/ua/blog/parkuvannya-v-torreviesi': typeof UaBlogParkuvannyaVTorreviesiRoute
   '/ua/blog/z-aeroportu-alikante-v-torreviesu': typeof UaBlogZAeroportuAlikanteVTorreviesuRoute
 }
 export interface FileRoutesByTo {
@@ -480,6 +512,8 @@ export interface FileRoutesByTo {
   '/en/blog/car-rental-costa-blanca-free-child-seat': typeof EnBlogCarRentalCostaBlancaFreeChildSeatRoute
   '/en/blog/car-rental-costa-blanca-no-credit-card': typeof EnBlogCarRentalCostaBlancaNoCreditCardRoute
   '/en/blog/long-term-car-rental-costa-blanca': typeof EnBlogLongTermCarRentalCostaBlancaRoute
+  '/en/blog/parking-in-torrevieja': typeof EnBlogParkingInTorreviejaRoute
+  '/pl/blog/parkowanie-w-torrevieja': typeof PlBlogParkowanieWTorreviejaRoute
   '/pl/blog/wynajem-auta-7-osobowego-costa-blanca': typeof PlBlogWynajemAuta7OsobowegoCostaBlancaRoute
   '/pl/blog/wynajem-auta-costa-blanca-bez-karty-kredytowej': typeof PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute
   '/pl/blog/wynajem-auta-na-dlugi-termin-costa-blanca': typeof PlBlogWynajemAutaNaDlugiTerminCostaBlancaRoute
@@ -490,10 +524,12 @@ export interface FileRoutesByTo {
   '/ru/blog/arenda-avto-s-detskim-kreslom-kosta-blanka': typeof RuBlogArendaAvtoSDetskimKreslomKostaBlankaRoute
   '/ru/blog/dolgosrochnaya-arenda-avto-kosta-blanka': typeof RuBlogDolgosrochnayaArendaAvtoKostaBlankaRoute
   '/ru/blog/iz-aeroporta-alikante-v-torreviehu': typeof RuBlogIzAeroportaAlikanteVTorreviehuRoute
+  '/ru/blog/parkovka-v-torreviehe': typeof RuBlogParkovkaVTorrevieheRoute
   '/ua/blog/dovgostrokova-orenda-avto-kosta-blanka': typeof UaBlogDovgostrokovaOrendaAvtoKostaBlankaRoute
   '/ua/blog/orenda-7-misnogo-avto-kosta-blanka': typeof UaBlogOrenda7MisnogoAvtoKostaBlankaRoute
   '/ua/blog/orenda-avto-kosta-blanka-bez-blokuvannya-kartky': typeof UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute
   '/ua/blog/orenda-avto-z-dytyachym-krislom-kosta-blanka': typeof UaBlogOrendaAvtoZDytyachymKrislomKostaBlankaRoute
+  '/ua/blog/parkuvannya-v-torreviesi': typeof UaBlogParkuvannyaVTorreviesiRoute
   '/ua/blog/z-aeroportu-alikante-v-torreviesu': typeof UaBlogZAeroportuAlikanteVTorreviesuRoute
 }
 export interface FileRoutesById {
@@ -539,6 +575,8 @@ export interface FileRoutesById {
   '/en_/blog_/car-rental-costa-blanca-free-child-seat': typeof EnBlogCarRentalCostaBlancaFreeChildSeatRoute
   '/en_/blog_/car-rental-costa-blanca-no-credit-card': typeof EnBlogCarRentalCostaBlancaNoCreditCardRoute
   '/en_/blog_/long-term-car-rental-costa-blanca': typeof EnBlogLongTermCarRentalCostaBlancaRoute
+  '/en_/blog_/parking-in-torrevieja': typeof EnBlogParkingInTorreviejaRoute
+  '/pl_/blog_/parkowanie-w-torrevieja': typeof PlBlogParkowanieWTorreviejaRoute
   '/pl_/blog_/wynajem-auta-7-osobowego-costa-blanca': typeof PlBlogWynajemAuta7OsobowegoCostaBlancaRoute
   '/pl_/blog_/wynajem-auta-costa-blanca-bez-karty-kredytowej': typeof PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute
   '/pl_/blog_/wynajem-auta-na-dlugi-termin-costa-blanca': typeof PlBlogWynajemAutaNaDlugiTerminCostaBlancaRoute
@@ -549,10 +587,12 @@ export interface FileRoutesById {
   '/ru_/blog_/arenda-avto-s-detskim-kreslom-kosta-blanka': typeof RuBlogArendaAvtoSDetskimKreslomKostaBlankaRoute
   '/ru_/blog_/dolgosrochnaya-arenda-avto-kosta-blanka': typeof RuBlogDolgosrochnayaArendaAvtoKostaBlankaRoute
   '/ru_/blog_/iz-aeroporta-alikante-v-torreviehu': typeof RuBlogIzAeroportaAlikanteVTorreviehuRoute
+  '/ru_/blog_/parkovka-v-torreviehe': typeof RuBlogParkovkaVTorrevieheRoute
   '/ua_/blog_/dovgostrokova-orenda-avto-kosta-blanka': typeof UaBlogDovgostrokovaOrendaAvtoKostaBlankaRoute
   '/ua_/blog_/orenda-7-misnogo-avto-kosta-blanka': typeof UaBlogOrenda7MisnogoAvtoKostaBlankaRoute
   '/ua_/blog_/orenda-avto-kosta-blanka-bez-blokuvannya-kartky': typeof UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute
   '/ua_/blog_/orenda-avto-z-dytyachym-krislom-kosta-blanka': typeof UaBlogOrendaAvtoZDytyachymKrislomKostaBlankaRoute
+  '/ua_/blog_/parkuvannya-v-torreviesi': typeof UaBlogParkuvannyaVTorreviesiRoute
   '/ua_/blog_/z-aeroportu-alikante-v-torreviesu': typeof UaBlogZAeroportuAlikanteVTorreviesuRoute
 }
 export interface FileRouteTypes {
@@ -599,6 +639,8 @@ export interface FileRouteTypes {
     | '/en/blog/car-rental-costa-blanca-free-child-seat'
     | '/en/blog/car-rental-costa-blanca-no-credit-card'
     | '/en/blog/long-term-car-rental-costa-blanca'
+    | '/en/blog/parking-in-torrevieja'
+    | '/pl/blog/parkowanie-w-torrevieja'
     | '/pl/blog/wynajem-auta-7-osobowego-costa-blanca'
     | '/pl/blog/wynajem-auta-costa-blanca-bez-karty-kredytowej'
     | '/pl/blog/wynajem-auta-na-dlugi-termin-costa-blanca'
@@ -609,10 +651,12 @@ export interface FileRouteTypes {
     | '/ru/blog/arenda-avto-s-detskim-kreslom-kosta-blanka'
     | '/ru/blog/dolgosrochnaya-arenda-avto-kosta-blanka'
     | '/ru/blog/iz-aeroporta-alikante-v-torreviehu'
+    | '/ru/blog/parkovka-v-torreviehe'
     | '/ua/blog/dovgostrokova-orenda-avto-kosta-blanka'
     | '/ua/blog/orenda-7-misnogo-avto-kosta-blanka'
     | '/ua/blog/orenda-avto-kosta-blanka-bez-blokuvannya-kartky'
     | '/ua/blog/orenda-avto-z-dytyachym-krislom-kosta-blanka'
+    | '/ua/blog/parkuvannya-v-torreviesi'
     | '/ua/blog/z-aeroportu-alikante-v-torreviesu'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -657,6 +701,8 @@ export interface FileRouteTypes {
     | '/en/blog/car-rental-costa-blanca-free-child-seat'
     | '/en/blog/car-rental-costa-blanca-no-credit-card'
     | '/en/blog/long-term-car-rental-costa-blanca'
+    | '/en/blog/parking-in-torrevieja'
+    | '/pl/blog/parkowanie-w-torrevieja'
     | '/pl/blog/wynajem-auta-7-osobowego-costa-blanca'
     | '/pl/blog/wynajem-auta-costa-blanca-bez-karty-kredytowej'
     | '/pl/blog/wynajem-auta-na-dlugi-termin-costa-blanca'
@@ -667,10 +713,12 @@ export interface FileRouteTypes {
     | '/ru/blog/arenda-avto-s-detskim-kreslom-kosta-blanka'
     | '/ru/blog/dolgosrochnaya-arenda-avto-kosta-blanka'
     | '/ru/blog/iz-aeroporta-alikante-v-torreviehu'
+    | '/ru/blog/parkovka-v-torreviehe'
     | '/ua/blog/dovgostrokova-orenda-avto-kosta-blanka'
     | '/ua/blog/orenda-7-misnogo-avto-kosta-blanka'
     | '/ua/blog/orenda-avto-kosta-blanka-bez-blokuvannya-kartky'
     | '/ua/blog/orenda-avto-z-dytyachym-krislom-kosta-blanka'
+    | '/ua/blog/parkuvannya-v-torreviesi'
     | '/ua/blog/z-aeroportu-alikante-v-torreviesu'
   id:
     | '__root__'
@@ -715,6 +763,8 @@ export interface FileRouteTypes {
     | '/en_/blog_/car-rental-costa-blanca-free-child-seat'
     | '/en_/blog_/car-rental-costa-blanca-no-credit-card'
     | '/en_/blog_/long-term-car-rental-costa-blanca'
+    | '/en_/blog_/parking-in-torrevieja'
+    | '/pl_/blog_/parkowanie-w-torrevieja'
     | '/pl_/blog_/wynajem-auta-7-osobowego-costa-blanca'
     | '/pl_/blog_/wynajem-auta-costa-blanca-bez-karty-kredytowej'
     | '/pl_/blog_/wynajem-auta-na-dlugi-termin-costa-blanca'
@@ -725,10 +775,12 @@ export interface FileRouteTypes {
     | '/ru_/blog_/arenda-avto-s-detskim-kreslom-kosta-blanka'
     | '/ru_/blog_/dolgosrochnaya-arenda-avto-kosta-blanka'
     | '/ru_/blog_/iz-aeroporta-alikante-v-torreviehu'
+    | '/ru_/blog_/parkovka-v-torreviehe'
     | '/ua_/blog_/dovgostrokova-orenda-avto-kosta-blanka'
     | '/ua_/blog_/orenda-7-misnogo-avto-kosta-blanka'
     | '/ua_/blog_/orenda-avto-kosta-blanka-bez-blokuvannya-kartky'
     | '/ua_/blog_/orenda-avto-z-dytyachym-krislom-kosta-blanka'
+    | '/ua_/blog_/parkuvannya-v-torreviesi'
     | '/ua_/blog_/z-aeroportu-alikante-v-torreviesu'
   fileRoutesById: FileRoutesById
 }
@@ -774,6 +826,8 @@ export interface RootRouteChildren {
   EnBlogCarRentalCostaBlancaFreeChildSeatRoute: typeof EnBlogCarRentalCostaBlancaFreeChildSeatRoute
   EnBlogCarRentalCostaBlancaNoCreditCardRoute: typeof EnBlogCarRentalCostaBlancaNoCreditCardRoute
   EnBlogLongTermCarRentalCostaBlancaRoute: typeof EnBlogLongTermCarRentalCostaBlancaRoute
+  EnBlogParkingInTorreviejaRoute: typeof EnBlogParkingInTorreviejaRoute
+  PlBlogParkowanieWTorreviejaRoute: typeof PlBlogParkowanieWTorreviejaRoute
   PlBlogWynajemAuta7OsobowegoCostaBlancaRoute: typeof PlBlogWynajemAuta7OsobowegoCostaBlancaRoute
   PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute: typeof PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute
   PlBlogWynajemAutaNaDlugiTerminCostaBlancaRoute: typeof PlBlogWynajemAutaNaDlugiTerminCostaBlancaRoute
@@ -784,10 +838,12 @@ export interface RootRouteChildren {
   RuBlogArendaAvtoSDetskimKreslomKostaBlankaRoute: typeof RuBlogArendaAvtoSDetskimKreslomKostaBlankaRoute
   RuBlogDolgosrochnayaArendaAvtoKostaBlankaRoute: typeof RuBlogDolgosrochnayaArendaAvtoKostaBlankaRoute
   RuBlogIzAeroportaAlikanteVTorreviehuRoute: typeof RuBlogIzAeroportaAlikanteVTorreviehuRoute
+  RuBlogParkovkaVTorrevieheRoute: typeof RuBlogParkovkaVTorrevieheRoute
   UaBlogDovgostrokovaOrendaAvtoKostaBlankaRoute: typeof UaBlogDovgostrokovaOrendaAvtoKostaBlankaRoute
   UaBlogOrenda7MisnogoAvtoKostaBlankaRoute: typeof UaBlogOrenda7MisnogoAvtoKostaBlankaRoute
   UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute: typeof UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute
   UaBlogOrendaAvtoZDytyachymKrislomKostaBlankaRoute: typeof UaBlogOrendaAvtoZDytyachymKrislomKostaBlankaRoute
+  UaBlogParkuvannyaVTorreviesiRoute: typeof UaBlogParkuvannyaVTorreviesiRoute
   UaBlogZAeroportuAlikanteVTorreviesuRoute: typeof UaBlogZAeroportuAlikanteVTorreviesuRoute
 }
 
@@ -1080,6 +1136,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnBlogLongTermCarRentalCostaBlancaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en_/blog_/parking-in-torrevieja': {
+      id: '/en_/blog_/parking-in-torrevieja'
+      path: '/en/blog/parking-in-torrevieja'
+      fullPath: '/en/blog/parking-in-torrevieja'
+      preLoaderRoute: typeof EnBlogParkingInTorreviejaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl_/blog_/parkowanie-w-torrevieja': {
+      id: '/pl_/blog_/parkowanie-w-torrevieja'
+      path: '/pl/blog/parkowanie-w-torrevieja'
+      fullPath: '/pl/blog/parkowanie-w-torrevieja'
+      preLoaderRoute: typeof PlBlogParkowanieWTorreviejaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pl_/blog_/wynajem-auta-7-osobowego-costa-blanca': {
       id: '/pl_/blog_/wynajem-auta-7-osobowego-costa-blanca'
       path: '/pl/blog/wynajem-auta-7-osobowego-costa-blanca'
@@ -1150,6 +1220,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RuBlogIzAeroportaAlikanteVTorreviehuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ru_/blog_/parkovka-v-torreviehe': {
+      id: '/ru_/blog_/parkovka-v-torreviehe'
+      path: '/ru/blog/parkovka-v-torreviehe'
+      fullPath: '/ru/blog/parkovka-v-torreviehe'
+      preLoaderRoute: typeof RuBlogParkovkaVTorrevieheRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ua_/blog_/dovgostrokova-orenda-avto-kosta-blanka': {
       id: '/ua_/blog_/dovgostrokova-orenda-avto-kosta-blanka'
       path: '/ua/blog/dovgostrokova-orenda-avto-kosta-blanka'
@@ -1176,6 +1253,13 @@ declare module '@tanstack/react-router' {
       path: '/ua/blog/orenda-avto-z-dytyachym-krislom-kosta-blanka'
       fullPath: '/ua/blog/orenda-avto-z-dytyachym-krislom-kosta-blanka'
       preLoaderRoute: typeof UaBlogOrendaAvtoZDytyachymKrislomKostaBlankaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ua_/blog_/parkuvannya-v-torreviesi': {
+      id: '/ua_/blog_/parkuvannya-v-torreviesi'
+      path: '/ua/blog/parkuvannya-v-torreviesi'
+      fullPath: '/ua/blog/parkuvannya-v-torreviesi'
+      preLoaderRoute: typeof UaBlogParkuvannyaVTorreviesiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ua_/blog_/z-aeroportu-alikante-v-torreviesu': {
@@ -1236,6 +1320,8 @@ const rootRouteChildren: RootRouteChildren = {
     EnBlogCarRentalCostaBlancaNoCreditCardRoute,
   EnBlogLongTermCarRentalCostaBlancaRoute:
     EnBlogLongTermCarRentalCostaBlancaRoute,
+  EnBlogParkingInTorreviejaRoute: EnBlogParkingInTorreviejaRoute,
+  PlBlogParkowanieWTorreviejaRoute: PlBlogParkowanieWTorreviejaRoute,
   PlBlogWynajemAuta7OsobowegoCostaBlancaRoute:
     PlBlogWynajemAuta7OsobowegoCostaBlancaRoute,
   PlBlogWynajemAutaCostaBlancaBezKartyKredytowejRoute:
@@ -1256,6 +1342,7 @@ const rootRouteChildren: RootRouteChildren = {
     RuBlogDolgosrochnayaArendaAvtoKostaBlankaRoute,
   RuBlogIzAeroportaAlikanteVTorreviehuRoute:
     RuBlogIzAeroportaAlikanteVTorreviehuRoute,
+  RuBlogParkovkaVTorrevieheRoute: RuBlogParkovkaVTorrevieheRoute,
   UaBlogDovgostrokovaOrendaAvtoKostaBlankaRoute:
     UaBlogDovgostrokovaOrendaAvtoKostaBlankaRoute,
   UaBlogOrenda7MisnogoAvtoKostaBlankaRoute:
@@ -1264,6 +1351,7 @@ const rootRouteChildren: RootRouteChildren = {
     UaBlogOrendaAvtoKostaBlankaBezBlokuvannyaKartkyRoute,
   UaBlogOrendaAvtoZDytyachymKrislomKostaBlankaRoute:
     UaBlogOrendaAvtoZDytyachymKrislomKostaBlankaRoute,
+  UaBlogParkuvannyaVTorreviesiRoute: UaBlogParkuvannyaVTorreviesiRoute,
   UaBlogZAeroportuAlikanteVTorreviesuRoute:
     UaBlogZAeroportuAlikanteVTorreviesuRoute,
 }

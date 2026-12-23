@@ -11,6 +11,7 @@ import { TRANSFER_DATE, transferCopy, transferPaths } from "@/lib/transfer";
 import { CHILDSEAT_DATE, childSeatCopy, childSeatPaths } from "@/lib/childseat";
 import { LONGTERM_DATE, longTermCopy, longTermPaths } from "@/lib/longterm";
 import { SEATER_DATE, seaterCopy, seaterPaths } from "@/lib/seater";
+import { PARKING_DATE, parkingCopy, parkingPaths } from "@/lib/parking";
 
 export const SITE = "https://viktoriiacar.rentals";
 
@@ -741,6 +742,51 @@ export function seaterStructuredData(lang: Lang) {
         description: t.description,
         datePublished: SEATER_DATE,
         dateModified: SEATER_DATE,
+        inLanguage: language,
+        mainEntityOfPage: url,
+        url,
+        author: { "@type": "Organization", name: "Viktoriia Rental Car Spain", url: SITE },
+        publisher: { "@type": "Organization", name: "Viktoriia Rental Car Spain", url: SITE },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: t.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+}
+
+export function parkingHead(lang: Lang) {
+  const t = parkingCopy[lang];
+  const url = `${SITE}${parkingPaths[lang]}`;
+  return {
+    meta: [
+      { title: t.title },
+      { name: "description", content: t.description },
+      { name: "robots", content: "index,follow" },
+      { property: "article:published_time", content: PARKING_DATE },
+    ],
+    links: [{ rel: "canonical", href: url }, ...blogLinks(parkingPaths)],
+  };
+}
+
+export function parkingStructuredData(lang: Lang) {
+  const t = parkingCopy[lang];
+  const url = `${SITE}${parkingPaths[lang]}`;
+  const language = blogLangs.find((item) => item.id === lang)!.hreflang;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: t.h1,
+        description: t.description,
+        datePublished: PARKING_DATE,
+        dateModified: PARKING_DATE,
         inLanguage: language,
         mainEntityOfPage: url,
         url,
