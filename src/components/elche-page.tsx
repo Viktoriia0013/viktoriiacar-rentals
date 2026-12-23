@@ -5,6 +5,7 @@ import { elcheCopy, elcheLangs, elchePaths } from "@/lib/elche";
 import { airportPaths } from "@/lib/airport";
 import { orihuelaPaths } from "@/lib/orihuela";
 import { guardamarPaths } from "@/lib/guardamar";
+import { alicanteCopy, alicantePaths } from "@/lib/alicante";
 import { cityPaths, homePaths } from "@/lib/torrevieja";
 
 const WA_LINK = "https://wa.me/34603984653";
@@ -85,6 +86,9 @@ export function ElchePage({ lang }: { lang: Lang }) {
             <a href="tel:+34603984653" className="inline-flex min-h-12 items-center rounded-full border border-navy px-5 text-navy">{PHONE}</a>
             <p className="text-sm text-muted">{t.availability}</p>
           </div>
+          <p className="mt-4">
+            <a href={alicantePaths[lang]} className="text-sm font-medium text-sea">{alicanteCopy[lang].h1}</a>
+          </p>
         </section>
 
         <section className="mx-auto max-w-6xl px-4 pb-14">
@@ -156,6 +160,8 @@ export function ElchePage({ lang }: { lang: Lang }) {
           <a href={orihuelaPaths[lang]}>Orihuela Costa</a>
           {" · "}
           <a href={guardamarPaths[lang]}>Guardamar</a>
+          {" · "}
+          <a href={alicantePaths[lang]}>{alicanteCopy[lang].h1}</a>
         </p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <a href="https://www.instagram.com/viktoriiarental" rel="noopener noreferrer">Instagram</a>

@@ -5,6 +5,7 @@ import { orihuelaCopy, orihuelaLangs, orihuelaPaths } from "@/lib/orihuela";
 import { guardamarCopy, guardamarLangs, guardamarPaths } from "@/lib/guardamar";
 import { lamataCopy, lamataLangs, lamataPaths } from "@/lib/lamata";
 import { elcheCopy, elcheLangs, elchePaths } from "@/lib/elche";
+import { alicanteCopy, alicanteLangs, alicantePaths } from "@/lib/alicante";
 
 export const SITE = "https://viktoriiacar.rentals";
 
@@ -434,6 +435,63 @@ export function elcheStructuredData(lang: Lang) {
         },
         areaServed: ["Elche", "Arenales del Sol", "Santa Pola", "Gran Alacant", "Alicante Airport"],
         inLanguage: elcheLangs.find((item) => item.id === lang)!.hreflang,
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: t.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+}
+
+export function alicanteHead(lang: Lang) {
+  const t = alicanteCopy[lang];
+  const url = `${SITE}${alicantePaths[lang]}`;
+  return {
+    meta: [
+      { title: t.title },
+      { name: "description", content: t.description },
+      { name: "robots", content: "index,follow" },
+    ],
+    links: [
+      { rel: "canonical", href: url },
+      ...alicanteLangs.map((item) => ({
+        rel: "alternate",
+        hrefLang: item.hreflang,
+        href: `${SITE}${alicantePaths[item.id]}`,
+      })),
+      { rel: "alternate", hrefLang: "x-default", href: `${SITE}${alicantePaths.en}` },
+    ],
+  };
+}
+
+export function alicanteStructuredData(lang: Lang) {
+  const t = alicanteCopy[lang];
+  const url = `${SITE}${alicantePaths[lang]}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AutoRental",
+        name: "Viktoriia Rental Car Spain",
+        url,
+        image: `${SITE}/cars/yaris-cross.png`,
+        telephone: "+34603984653",
+        email: EMAIL,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Calle de Pedro Lorca 114",
+          addressLocality: "Torrevieja",
+          postalCode: "03182",
+          addressRegion: "Alicante",
+          addressCountry: "ES",
+        },
+        areaServed: ["Alicante", "Playa de San Juan", "Cabo de las Huertas", "Albufereta", "El Campello", "Alicante Airport"],
+        inLanguage: alicanteLangs.find((item) => item.id === lang)!.hreflang,
       },
       {
         "@type": "FAQPage",
