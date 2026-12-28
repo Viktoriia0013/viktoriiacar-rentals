@@ -1,6 +1,6 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import type { Lang } from "@/lib/copy";
-import { bookingCopy, carLabel, carValues, countryCodes, locationIds, locationLabel, sendBooking } from "@/lib/booking";
+import { bookingCopy, BOOKING_EMAIL, carLabel, carValues, countryCodes, locationIds, locationLabel } from "@/lib/booking";
 
 const fieldClass = "mt-1 w-full min-h-12 min-w-0 max-w-full rounded-xl border border-line bg-sand px-3 py-3 text-base";
 
@@ -14,7 +14,6 @@ function daysBetween(start: string, end: string) {
 
 export function BookingForm({ lang }: { lang: Lang }) {
   const t = bookingCopy[lang];
-  const started = useRef(Date.now());
   const [honey, setHoney] = useState("");
   const [pickup, setPickup] = useState("office");
   const [pickupAddress, setPickupAddress] = useState("");
@@ -67,40 +66,46 @@ export function BookingForm({ lang }: { lang: Lang }) {
       setFormError(t.required);
       return;
     }
+    if (honey.trim()) {
+      setStatus("done");
+      return;
+    }
     setStatus("sending");
     const yes = lang === "ru" ? "да" : lang === "ua" ? "так" : lang === "pl" ? "tak" : "yes";
     const noWord = lang === "ru" ? "нет" : lang === "ua" ? "ні" : lang === "pl" ? "nie" : "no";
     try {
-      const result = await sendBooking({
-        data: {
-          honey,
-          startedAt: started.current,
-          lang,
-          subject: `New booking request — ${car} — ${pickupDate}`,
-          replyTo: email.trim(),
-          fields: {
-            Language: lang.toUpperCase(),
-            Name: name.trim(),
-            Phone: `${code} ${phone.trim()}`,
-            Email: email.trim(),
-            "Pick-up location": pickupPlace,
-            "Drop-off location": dropPlace,
-            "Pick-up date": pickupDate,
-            "Pick-up time": pickupTime,
-            "Drop-off date": dropoffDate,
-            "Drop-off time": dropoffTime,
-            "Flight number": flight.trim() || "—",
-            Car: car,
-            Passengers: passengers,
-            "Child seat": seat ? yes : noWord,
-            "Second driver": driver ? yes : noWord,
-            Message: message.trim() || "—",
-            "Promo code": promo.trim() || "—",
-            "Rental days": rentalDays === null ? "—" : String(rentalDays),
-          },
-        },
+      const response = await fetch(`https://formsubmit.co/ajax/${BOOKING_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `New booking request — ${car} — ${pickupDate}`,
+          _template: "table",
+          _captcha: "false",
+          _replyto: email.trim(),
+          Language: lang.toUpperCase(),
+          Name: name.trim(),
+          Phone: `${code} ${phone.trim()}`,
+          Email: email.trim(),
+          "Pick-up location": pickupPlace,
+          "Drop-off location": dropPlace,
+          "Pick-up date": pickupDate,
+          "Pick-up time": pickupTime,
+          "Drop-off date": dropoffDate,
+          "Drop-off time": dropoffTime,
+          "Flight number": flight.trim() || "—",
+          Car: car,
+          Passengers: passengers,
+          "Child seat": seat ? yes : noWord,
+          "Second driver": driver ? yes : noWord,
+          Message: message.trim() || "—",
+          "Promo code": promo.trim() || "—",
+          "Rental days": rentalDays === null ? "—" : String(rentalDays),
+        }),
       });
-      setStatus(result.ok ? "done" : "error");
+      const json = (await response.json().catch(() => ({}))) as { success?: boolean | string; message?: string };
+      const messageText = String(json.message ?? "");
+      const accepted = json.success === true || json.success === "true" || /activat/i.test(messageText);
+      setStatus(response.ok && accepted ? "done" : "error");
     } catch {
       setStatus("error");
     }

@@ -1,4 +1,3 @@
-import { createServerFn } from "@tanstack/react-start";
 import type { Lang } from "@/lib/copy";
 
 export const BOOKING_EMAIL = "viktoriarental@gmail.com";
@@ -213,37 +212,3 @@ export const bookingCopy = {
 } as const;
 
 export const countryCodes = dialCodes;
-
-export type BookingInput = {
-  honey: string;
-  startedAt: number;
-  lang: Lang;
-  subject: string;
-  replyTo: string;
-  fields: Record<string, string>;
-};
-
-export const sendBooking = createServerFn({ method: "POST" })
-  .validator((input: BookingInput) => input)
-  .handler(async ({ data }) => {
-    if (data.honey.trim()) return { ok: true, delivered: false };
-    const fields: Record<string, string> = {};
-    for (const [key, value] of Object.entries(data.fields)) {
-      if (!key.startsWith("_") && typeof value === "string") fields[key] = value.slice(0, 500);
-    }
-    const response = await fetch(`https://formsubmit.co/ajax/${BOOKING_EMAIL}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        _subject: data.subject.slice(0, 180),
-        _template: "table",
-        _captcha: "false",
-        _replyto: data.replyTo,
-        ...fields,
-      }),
-    });
-    const json = (await response.json().catch(() => ({}))) as { success?: boolean | string; message?: string };
-    const message = String(json.message ?? "");
-    const accepted = json.success === true || json.success === "true" || /activat/i.test(message);
-    return { ok: response.ok && accepted, delivered: response.ok && accepted, status: response.status, message };
-  });
