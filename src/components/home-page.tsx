@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { blogIndexPaths, blogNav } from "@/lib/blog";
+import { bookCta } from "@/lib/booking";
+import { BookingForm } from "@/components/booking-form";
 import { copy, EMAIL, fleet, langs, MAPS, type Lang } from "@/lib/copy";
 import { structuredData } from "@/lib/seo";
 import { cityCopy, cityPaths } from "@/lib/torrevieja";
@@ -12,10 +14,6 @@ import { alicanteCopy, alicantePaths } from "@/lib/alicante";
 
 export function HomePage({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<number | null>(0);
-  const [name, setName] = useState("");
-  const [dates, setDates] = useState("");
-  const [car, setCar] = useState(fleet[0].name);
-  const [note, setNote] = useState("");
   const t = copy[lang];
   const waLink = "https://wa.me/34603984653";
 
@@ -40,6 +38,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <a href="#offer" className="hover:text-ink">{t.nav.offer}</a>
             <a href="#faq" className="hover:text-ink">{t.nav.faq}</a>
             <a href="#contact" className="hover:text-ink">{t.nav.contact}</a>
+            <a href="#booking" className="hover:text-ink">{bookCta[lang]}</a>
           </nav>
           <table align="right" cellPadding={0} cellSpacing={0} style={{ width: "auto", marginLeft: "auto" }}>
             <tbody>
@@ -74,8 +73,8 @@ export function HomePage({ lang }: { lang: Lang }) {
                   </nav>
                 </td>
                 <td style={{ paddingLeft: 8 }}>
-                  <a href={waLink} className="hidden min-h-11 items-center rounded-full bg-gold px-4 text-sm font-medium text-navy sm:inline-flex">
-                    {t.book}
+                  <a href="#booking" className="hidden min-h-11 items-center rounded-full bg-gold px-4 text-sm font-medium text-navy sm:inline-flex">
+                    {bookCta[lang]}
                   </a>
                 </td>
               </tr>
@@ -99,7 +98,8 @@ export function HomePage({ lang }: { lang: Lang }) {
               ))}
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={waLink} className="inline-flex min-h-12 items-center rounded-full bg-navy px-5 text-paper">{t.book}</a>
+              <a href="#booking" className="inline-flex min-h-12 items-center rounded-full bg-navy px-5 text-paper">{bookCta[lang]}</a>
+              <a href={waLink} className="inline-flex min-h-12 items-center rounded-full border border-navy px-5 text-navy">{t.book}</a>
               <a href="#fleet" className="inline-flex min-h-12 items-center rounded-full border border-navy px-5 text-navy">{t.nav.fleet}</a>
             </div>
           </div>
@@ -202,7 +202,10 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="rounded-[1.6rem] bg-navy p-8 text-paper">
             <p className="text-sm text-sand/70">Code</p>
             <p className="mt-2 font-display text-4xl tracking-wide text-gold">{t.code}</p>
-            <a href={waLink} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-gold px-5 font-medium text-navy">{t.book}</a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#booking" className="inline-flex min-h-12 items-center rounded-full bg-gold px-5 font-medium text-navy">{bookCta[lang]}</a>
+              <a href={waLink} className="inline-flex min-h-12 items-center rounded-full border border-sand/40 px-5 text-paper">{t.book}</a>
+            </div>
           </div>
         </section>
 
@@ -255,33 +258,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <p><span className="block text-sand/60">Email</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
               </address>
             </div>
-            <form
-              className="space-y-3 rounded-[1.6rem] bg-paper p-5 text-ink"
-              onSubmit={(e) => {
-                e.preventDefault();
-                window.open(waLink, "_blank", "noopener,noreferrer");
-              }}
-            >
-              <label className="block text-sm">
-                {t.formName}
-                <input value={name} onChange={(e) => setName(e.target.value)} name="name" autoComplete="name" className="mt-1 w-full rounded-xl border border-line bg-sand px-3 py-3" />
-              </label>
-              <label className="block text-sm">
-                {t.formDates}
-                <input value={dates} onChange={(e) => setDates(e.target.value)} name="dates" placeholder="12–19 Aug" className="mt-1 w-full rounded-xl border border-line bg-sand px-3 py-3" />
-              </label>
-              <label className="block text-sm">
-                {t.formCar}
-                <select value={car} onChange={(e) => setCar(e.target.value)} name="car" className="mt-1 w-full rounded-xl border border-line bg-sand px-3 py-3">
-                  {fleet.map((item) => <option key={item.id}>{item.name}</option>)}
-                </select>
-              </label>
-              <label className="block text-sm">
-                {t.formNote}
-                <textarea value={note} onChange={(e) => setNote(e.target.value)} name="message" rows={3} className="mt-1 w-full rounded-xl border border-line bg-sand px-3 py-3" />
-              </label>
-              <button type="submit" className="min-h-12 w-full rounded-full bg-gold font-medium text-navy">{t.formSend}</button>
-            </form>
+            <BookingForm lang={lang} />
           </div>
         </section>
       </main>

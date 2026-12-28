@@ -1,3 +1,5 @@
+import { BookingForm } from "@/components/booking-form";
+import { bookCta } from "@/lib/booking";
 import { useState } from "react";
 import { blogIndexPaths, blogNav } from "@/lib/blog";
 import { fleet, type Lang } from "@/lib/copy";
@@ -63,6 +65,9 @@ export function AirportPage({ lang }: { lang: Lang }) {
                   </nav>
                 </td>
                 <td style={{ paddingLeft: 8 }}>
+                  <a href="#booking" className="mr-2 hidden min-h-11 items-center rounded-full border border-navy bg-paper px-4 text-sm font-medium text-navy sm:inline-flex">
+                    {bookCta[lang]}
+                  </a>
                   <a href={WA_LINK} className="hidden min-h-11 items-center rounded-full bg-gold px-4 text-sm font-medium text-navy sm:inline-flex">
                     {t.whatsapp}
                   </a>
@@ -83,7 +88,8 @@ export function AirportPage({ lang }: { lang: Lang }) {
           <p className="mt-4 max-w-2xl text-muted">{t.priceNote}</p>
           <p className="mt-4 max-w-2xl">{t.deposit}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={WA_LINK} className="inline-flex min-h-12 items-center rounded-full bg-navy px-5 text-paper">{t.whatsapp}</a>
+            <a href="#booking" className="inline-flex min-h-12 items-center rounded-full bg-navy px-5 text-paper">{bookCta[lang]}</a>
+            <a href={WA_LINK} className="inline-flex min-h-12 items-center rounded-full border border-navy px-5 text-navy">{t.whatsapp}</a>
             <a href="tel:+34603984653" className="inline-flex min-h-12 items-center rounded-full border border-navy px-5 text-navy">{PHONE}</a>
             <p className="text-sm text-muted">{t.availability}</p>
           </div>
@@ -148,6 +154,9 @@ export function AirportPage({ lang }: { lang: Lang }) {
               </div>
             ))}
           </div>
+        </section>
+        <section className="mx-auto max-w-3xl px-4 pb-16">
+          <BookingForm lang={lang} />
         </section>
       </main>
 
