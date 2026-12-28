@@ -175,6 +175,10 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
+        <section className="mx-auto max-w-3xl px-4 pb-4">
+          <BookingForm lang={lang} />
+        </section>
+
         <section id="how" className="border-y border-line bg-paper">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 py-14 md:grid-cols-4">
             <h2 className="font-display text-4xl text-navy md:col-span-4">{t.howTitle}</h2>
@@ -247,18 +251,15 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         <section id="contact" className="bg-navy text-paper">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2">
-            <div>
-              <h2 className="font-display text-4xl">{t.contactTitle}</h2>
-              <p className="mt-3 text-sand/80">{t.contactLead}</p>
-              <address className="mt-8 space-y-4 text-sm not-italic">
-                <p><span className="block text-sand/60">{t.office}</span>{t.address}</p>
-                <p><span className="block text-sand/60">{t.hours}</span>{t.hoursValue}</p>
-                <p><span className="block text-sand/60">WhatsApp</span><a href={waLink}>+34 603 98 46 53</a></p>
-                <p><span className="block text-sand/60">Email</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-              </address>
-            </div>
-            <BookingForm lang={lang} />
+          <div className="mx-auto max-w-6xl px-4 py-14">
+            <h2 className="font-display text-4xl">{t.contactTitle}</h2>
+            <p className="mt-3 max-w-xl text-sand/80">{t.contactLead}</p>
+            <address className="mt-8 space-y-4 text-sm not-italic">
+              <p><span className="block text-sand/60">{t.office}</span>{t.address}</p>
+              <p><span className="block text-sand/60">{t.hours}</span>{t.hoursValue}</p>
+              <p><span className="block text-sand/60">WhatsApp</span><a href={waLink}>+34 603 98 46 53</a></p>
+              <p><span className="block text-sand/60">Email</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+            </address>
           </div>
         </section>
       </main>

@@ -1,6 +1,6 @@
 import type { Lang } from "@/lib/copy";
 
-export const BOOKING_EMAIL = "viktoriarental@gmail.com";
+export const BOOKING_EMAIL = "viktoriiarental@gmail.com";
 
 export const bookCta: Record<Lang, string> = {
   en: "Book",

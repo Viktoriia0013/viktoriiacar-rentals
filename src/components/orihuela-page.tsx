@@ -124,6 +124,10 @@ export function OrihuelaPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
+        <section className="mx-auto max-w-3xl px-4 pb-16">
+          <BookingForm lang={lang} />
+        </section>
+
         <section id="faq" className="mx-auto max-w-3xl px-4 pb-14">
           <h2 className="font-display text-4xl text-navy">{t.faqTitle}</h2>
           <div className="mt-6 divide-y divide-line border-y border-line">
@@ -149,9 +153,6 @@ export function OrihuelaPage({ lang }: { lang: Lang }) {
               </div>
             ))}
           </div>
-        </section>
-        <section className="mx-auto max-w-3xl px-4 pb-16">
-          <BookingForm lang={lang} />
         </section>
       </main>
 
