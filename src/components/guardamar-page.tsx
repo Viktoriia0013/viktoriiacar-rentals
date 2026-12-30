@@ -1,3 +1,4 @@
+import { Conditions } from "@/components/conditions";
 import { BookingForm } from "@/components/booking-form";
 import { bookCta } from "@/lib/booking";
 import { useState } from "react";
@@ -96,6 +97,8 @@ export function GuardamarPage({ lang }: { lang: Lang }) {
             <a href={lamataPaths[lang]} className="text-sm font-medium text-sea">{lamataCopy[lang].h1}</a>
           </p>
         </section>
+
+        <Conditions lang={lang} />
 
         <section className="mx-auto max-w-6xl px-4 pb-14">
           <h2 className="font-display text-4xl text-navy">{t.fleetTitle}</h2>
